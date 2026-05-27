@@ -1,0 +1,226 @@
+/* ============================================================
+ * globals.css — Design System base (Tailwind CSS v4)
+ * ------------------------------------------------------------
+ * Paleta da marca em espaço de cor OKLch:
+ *   Amarelo  #FFC600  (primary)
+ *   Roxo     #8249DA  (accent)
+ *   Preto    #17130D  (foreground)
+ *
+ * Os tokens (--background, --primary, ...) são mapeados para
+ * classes do Tailwind via `@theme inline`. Use SEMPRE os tokens
+ * semânticos (bg-background, text-foreground, bg-primary, ...).
+ * NUNCA escreva cores fixas em hex/style inline — quebra o dark mode.
+ * ============================================================ */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+@plugin "tailwindcss-animate";
+
+/* ===================== LIGHT (DEFAULT) ===================== */
+:root {
+  --background: oklch(0.95 0.01 65); /* Bege claro */
+  --foreground: oklch(0.11 0.01 60); /* Preto quente */
+  --card: oklch(0.99 0.005 65);
+  --card-foreground: oklch(0.11 0.01 60);
+  --popover: oklch(0.99 0.005 65);
+  --popover-foreground: oklch(0.11 0.01 60);
+  --primary: oklch(0.85 0.17 95); /* #FFC600 Amarelo */
+  --primary-foreground: oklch(0.11 0.01 60);
+  --secondary: oklch(0.3 0.03 280);
+  --secondary-foreground: oklch(0.95 0.01 65);
+  --muted: oklch(0.9 0.01 65);
+  --muted-foreground: oklch(0.4 0.01 60);
+  --accent: oklch(0.55 0.22 285); /* #8249DA Roxo */
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.8 0.01 65);
+  --input: oklch(0.97 0.005 65);
+  --ring: oklch(0.85 0.17 95);
+
+  /* Charts — paleta da marca */
+  --chart-1: oklch(0.85 0.17 95);
+  --chart-2: oklch(0.55 0.22 285);
+  --chart-3: oklch(0.48 0.08 285);
+  --chart-4: oklch(0.3 0.03 280);
+  --chart-5: oklch(0.23 0.02 280);
+
+  /* Sidebar */
+  --sidebar: oklch(0.97 0.005 65);
+  --sidebar-foreground: oklch(0.11 0.01 60);
+  --sidebar-primary: oklch(0.85 0.17 95);
+  --sidebar-primary-foreground: oklch(0.11 0.01 60);
+  --sidebar-accent: oklch(0.92 0.01 65);
+  --sidebar-accent-foreground: oklch(0.11 0.01 60);
+  --sidebar-border: oklch(0.85 0.01 65);
+  --sidebar-ring: oklch(0.85 0.17 95);
+
+  /* Tipografia */
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: Lora, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --tracking-normal: -0.025em;
+
+  /* Raio de borda */
+  --radius: 0.75rem;
+
+  /* Estados (HSL p/ compat) */
+  --success: 142 50% 47%;
+  --success-foreground: 0 0% 0%;
+  --warning: 32 95% 44%;
+  --warning-foreground: 0 0% 100%;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================== DARK ===================== */
+.dark {
+  --background: oklch(0.15 0.008 280);
+  --foreground: oklch(0.93 0.005 280);
+  --card: oklch(0.2 0.01 280);
+  --card-foreground: oklch(0.93 0.005 280);
+  --popover: oklch(0.2 0.01 280);
+  --popover-foreground: oklch(0.93 0.005 280);
+  --primary: oklch(0.85 0.17 95);
+  --primary-foreground: oklch(0.11 0.01 60);
+  --secondary: oklch(0.26 0.008 280);
+  --secondary-foreground: oklch(0.82 0.005 280);
+  --muted: oklch(0.26 0.008 280);
+  --muted-foreground: oklch(0.58 0.008 280);
+  --accent: oklch(0.55 0.22 285);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: oklch(0.3 0.008 280);
+  --input: oklch(0.2 0.01 280);
+  --ring: oklch(0.85 0.17 95);
+
+  --chart-1: oklch(0.85 0.17 95);
+  --chart-2: oklch(0.65 0.22 285);
+  --chart-3: oklch(0.55 0.22 285);
+  --chart-4: oklch(0.45 0.08 285);
+  --chart-5: oklch(0.65 0.005 280);
+
+  --sidebar: oklch(0.11 0.008 280);
+  --sidebar-foreground: oklch(0.88 0.005 280);
+  --sidebar-primary: oklch(0.85 0.17 95);
+  --sidebar-primary-foreground: oklch(0.11 0.01 60);
+  --sidebar-accent: oklch(0.2 0.01 280);
+  --sidebar-accent-foreground: oklch(0.85 0.17 95);
+  --sidebar-border: oklch(0.2 0.01 280);
+  --sidebar-ring: oklch(0.85 0.17 95);
+}
+
+/* Mapeia os tokens para classes utilitárias do Tailwind */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ===================== BASE ===================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground;
+}
+
+/* ===================== UTILITÁRIOS DA MARCA ===================== */
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.17 95) 0%,
+      oklch(0.95 0.12 95) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-brand {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.17 95) 0%,
+      oklch(0.95 0.12 95) 100%
+    );
+  }
+  .shadow-brand {
+    box-shadow: 0 10px 30px -10px oklch(0.85 0.17 95 / 0.3);
+  }
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+}
+
+/* Acessibilidade: respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

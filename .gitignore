@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (SEGREDOS) — nunca versionar.
+# .env.example é mantido (só placeholders).
+.env
+.env.local
+.env.*.local
+
+# Build / logs
+dist/
+.next/
+*.log

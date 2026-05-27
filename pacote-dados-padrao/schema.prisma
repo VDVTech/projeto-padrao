@@ -1,0 +1,574 @@
+// =============================================================================
+// Pacote de Dados Padrão — schema CANÔNICO (v1)
+// =============================================================================
+// Subconjunto fiel do schema do hub VDV (vdvsistema/prisma/schema.prisma).
+// Mantém EXATAMENTE: nomes de model/campo, tipos, @db, enums, @unique, @default
+// e a estratégia de ID (Int autoincrement). É isto que torna a migração futura
+// para o hub quase um `INSERT ... SELECT`.
+//
+// Como usar (no MVP):
+//   1. Copie este arquivo para `prisma/schema.prisma` do seu MVP (ou importe os
+//      models que precisar).
+//   2. Defina `DATABASE_URL` no `.env` do MVP e rode `npx prisma migrate dev`.
+//   3. Rode o `seed.ts` deste pacote para baixar os dados reais pela rota
+//      autenticada do backend e popular o banco.
+//
+// ⚠️ SEGREDOS NÃO TRANSPORTADOS: campos de credencial do hub (Users.password,
+//    Mentorados.email_cpanel / cpanel_password, tokens, 2FA) NÃO viajam no
+//    pacote. Onde fazia sentido, o campo é mantido como OPCIONAL e comentado;
+//    defina/gere no MVP se precisar.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =====================================================================
+// ENUMS
+// =====================================================================
+
+/// Hub: prisma/schema.prisma → enum RegimeTributario
+enum RegimeTributario {
+  SIMPLES_NACIONAL
+  LUCRO_PRESUMIDO
+  LUCRO_REAL
+  MEI
+  ISENTO
+  PESSOA_FISICA
+}
+
+// =====================================================================
+// REFERÊNCIA (no pacote vêm COMPLETAS) — dão os IDs canônicos
+// =====================================================================
+
+/// Hub: model Roles. RBAC. IDs canônicos (ex.: MENTORADO = 4).
+model Roles {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(75)
+  description String?  @db.Text
+  status      Boolean  @default(true)
+  slug        String?
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @db.Timestamptz(6)
+
+  users Users[]
+
+  @@map("Roles")
+}
+
+/// Hub: model Departamento. Define CS / Especialista / Closer pelo nome.
+model Departamento {
+  id               Int      @id @default(autoincrement())
+  departament_name String
+  status           Boolean
+  updated_at       DateTime @db.Timestamptz(6)
+  created_at       DateTime @db.Timestamptz(6)
+
+  posicoes      Posicao[]
+  squads        Squad[]
+  colaboradores Colaboradores[]
+
+  @@map("Departamento")
+}
+
+/// Hub: model Posicao. Cargo (ex.: ESPECIALISTA, LÍDER).
+model Posicao {
+  id             Int      @id @default(autoincrement())
+  position_name  String
+  status         Boolean
+  departament_id Int
+  updated_at     DateTime @db.Timestamptz(6)
+  created_at     DateTime @db.Timestamptz(6)
+
+  departamento  Departamento    @relation(fields: [departament_id], references: [id])
+  colaboradores Colaboradores[]
+
+  @@map("Posicao")
+}
+
+/// Hub: model Squad.
+model Squad {
+  id             Int       @id @default(autoincrement())
+  name           String    @unique
+  description    String
+  slug           String?
+  departament_id Int       @default(3)
+  created_at     DateTime  @db.Timestamptz(6)
+  updated_at     DateTime? @db.Timestamptz(6)
+
+  departamento  Departamento    @relation(fields: [departament_id], references: [id])
+  colaboradores Colaboradores[]
+
+  @@map("Squad")
+}
+
+/// Hub: model TiposStatus. Lookup de status (mentorado e colaborador).
+/// Slugs: ATIVO|CANCELADO|STANDBY|AUSENTE|FINALIZADO|ONBOARDING|FINANCEIRO|ACTIVE|TERMINATED
+model TiposStatus {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique @db.VarChar(50)
+  label      String   @db.VarChar(100)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+
+  mentorados    Mentorados[]
+  colaboradores Colaboradores[]
+
+  @@map("TiposStatus")
+}
+
+/// Hub: model Produtos. Catálogo da mentoria.
+model Produtos {
+  id                   Int      @id @default(autoincrement())
+  product_name         String
+  product_id           String   @unique
+  base_price           String
+  updated_at           DateTime @db.Timestamptz(6)
+  status               Boolean  @default(true)
+  full_price_threshold Decimal? @db.Decimal(15, 2)
+  tipo_produto         String   @default("MENTORIA") @db.VarChar(20) // MENTORIA | IMERSAO
+
+  productValues ProductValues[]
+  leads         Leads[]
+
+  @@map("Produtos")
+}
+
+/// Hub: model CommissionPaymentTypes. Tipos de pagamento (FK de ProductValues).
+model CommissionPaymentTypes {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique // CASH, CARD_FULL, CARD_DISC...
+  name        String
+  description String?
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @db.Timestamptz(6)
+
+  productValues ProductValues[]
+
+  @@map("CommissionPaymentTypes")
+}
+
+/// Hub: model ProductValues. Faixas de valor por produto/tipo de pagamento.
+model ProductValues {
+  id              Int       @id @default(autoincrement())
+  product_id      Int
+  payment_type_id Int
+  minimum_value   Decimal   @db.Decimal(15, 2)
+  maximum_value   Decimal   @db.Decimal(15, 2)
+  effective_from  DateTime  @db.Date
+  effective_to    DateTime? @db.Date
+  active          Boolean   @default(true)
+  created_at      DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime  @db.Timestamptz(6)
+
+  product     Produtos               @relation(fields: [product_id], references: [id])
+  paymentType CommissionPaymentTypes @relation(fields: [payment_type_id], references: [id])
+
+  @@unique([product_id, payment_type_id, effective_from], name: "product_payment_date_unique")
+  @@map("ProductValues")
+}
+
+/// Hub: model NichoVendas. Nicho do mentorado.
+model NichoVendas {
+  id         Int      @id @default(autoincrement())
+  nome       String   @unique
+  categoria  String?
+  created_at DateTime @db.Timestamptz(6)
+  updated_at DateTime @db.Timestamptz(6)
+
+  mentorados Mentorados[]
+
+  @@map("NichoVendas")
+}
+
+/// Hub: model PerfilExecucaoMentorado.
+model PerfilExecucaoMentorado {
+  id        Int     @id @default(autoincrement())
+  nome      String  @unique
+  descricao String?
+
+  mentorados Mentorados[]
+
+  @@map("PerfilExecucaoMentorado")
+}
+
+/// Hub: model Funil. Etapas do funil (CRM).
+model Funil {
+  id            Int      @id @default(autoincrement())
+  pipeline_name String
+  pipeline_id   String
+  stage_id      String   @unique
+  stage_name    String
+  updated_at    DateTime @db.Timestamptz(6)
+
+  leads Leads[]
+
+  @@map("Funil")
+}
+
+/// Hub: model Fontes.
+model Fontes {
+  id          Int      @id @default(autoincrement())
+  source_name String
+  source_id   String   @unique
+  updated_at  DateTime @db.Timestamptz(6)
+
+  leads Leads[]
+
+  @@map("Fontes")
+}
+
+/// Hub: model Campanhas.
+model Campanhas {
+  id            Int      @id @default(autoincrement())
+  campaign_name String
+  campaign_id   String   @unique
+  updated_at    DateTime @db.Timestamptz(6)
+
+  leads Leads[]
+
+  @@map("Campanhas")
+}
+
+/// Hub: model MotivoPerda.
+model MotivoPerda {
+  id         Int      @id @default(autoincrement())
+  lost_name  String
+  lost_id    String   @unique
+  updated_at DateTime @db.Timestamptz(6)
+
+  leads Leads[]
+
+  @@map("MotivoPerda")
+}
+
+// =====================================================================
+// OPERACIONAL (no pacote vêm por AMOSTRA conectada)
+// =====================================================================
+
+/// Hub: model Users. Identidade de mentorados E colaboradores.
+model Users {
+  user_id            Int       @id @default(autoincrement())
+  name               String
+  username           String    @unique
+  email              String    @unique
+  password           String? // ⚠️ segredo do hub — NÃO vem no pacote; defina no MVP
+  role_id            Int
+  status             String
+  description_status String
+  created_at         DateTime  @db.Timestamptz(6)
+  updated_at         DateTime  @db.Timestamptz(6)
+  last_access        DateTime? @db.Timestamptz(6)
+  avatar             String?
+
+  role             Roles          @relation(fields: [role_id], references: [id])
+  colaborador      Colaboradores?
+  mentorado        Mentorados?
+  contratosCriados Contratos[]    @relation("ContratoCriador")
+  contratosOrigem  Contratos[]    @relation("ContratoOrigemUsuario")
+  jornadaReports   JornadaReport[] @relation("JornadaReportComentarista")
+
+  @@map("Users")
+}
+
+/// Hub: model Colaboradores. Perfil de Especialista / CS / Closer / etc.
+model Colaboradores {
+  id               Int       @id @default(autoincrement())
+  user_id          Int       @unique
+  position_id      Int
+  departament_id   Int
+  squad_id         Int?
+  cs_id            Int?
+  leader_id        Int?
+  google_active    Boolean   @default(false)
+  digisac_active   Boolean   @default(false)
+  is_kickoff_owner Boolean   @default(false)
+  collab_status_id Int // FK TiposStatus (ACTIVE | TERMINATED)
+  admission_date   DateTime? @db.Timestamptz(6)
+  demission_date   DateTime? @db.Timestamptz(6)
+  atendimentos     Json?     @db.JsonB
+  updated_at       DateTime  @db.Timestamptz(6)
+
+  user         Users        @relation(fields: [user_id], references: [user_id])
+  departamento Departamento @relation(fields: [departament_id], references: [id])
+  posicao      Posicao      @relation(fields: [position_id], references: [id])
+  squad        Squad?       @relation(fields: [squad_id], references: [id])
+  collabStatus TiposStatus  @relation(fields: [collab_status_id], references: [id])
+
+  @@map("Colaboradores")
+}
+
+/// Hub: model Mentorados. Cliente da mentoria.
+/// Campos loose (sem FK no hub, mantidos como Int): especialista_id, analista_id,
+/// closer, cs_observations_updated_by, do_not_activate_updated_by.
+model Mentorados {
+  id                         Int               @id @default(autoincrement())
+  user_id                    Int               @unique
+  granted                    Boolean           @default(false)
+  uuid_rd                    String?
+  company_name               String?
+  status                     Boolean           @default(false)
+  status_id                  Int? // FK TiposStatus
+  ml_active                  Boolean
+  start_date                 DateTime?         @db.Timestamptz(6)
+  end_date                   DateTime?         @db.Timestamptz(6)
+  nps                        Json?             @db.JsonB
+  renovation_date            DateTime?         @db.Timestamptz(6)
+  last_contact_date          DateTime?         @db.Timestamptz(6)
+  updated_at                 DateTime?         @db.Timestamptz(6)
+  manual_created             Boolean
+  contact                    String?
+  secondary_contact          Json?
+  closer                     Int? // user_id do closer (loose)
+  contrato_id                Int?              @unique // FK Contratos
+  description_recommendation String?
+  recommendation             String?
+  date_recommendation        DateTime?         @db.Timestamptz(6)
+  date_cancellation          DateTime?         @db.Timestamptz(6)
+  especialista_id            Int? // user_id do especialista (loose)
+  analista_id                Int? // user_id do analista (loose)
+  // email_cpanel / cpanel_password: ⚠️ segredos do hub — NÃO vêm no pacote
+  nicho_id                   Int? // FK NichoVendas
+  regime_tributario          RegimeTributario?
+  aliquota                   Decimal?          @db.Decimal(5, 2)
+  perfil_execucao_id         Int? // FK PerfilExecucaoMentorado
+  cs_observations            String?
+  cs_observations_updated_by Int?
+  cs_observations_updated_at DateTime?         @db.Timestamptz(6)
+  do_not_activate            Boolean           @default(false)
+  do_not_activate_reason     String?
+  do_not_activate_updated_by Int?
+  do_not_activate_updated_at DateTime?         @db.Timestamptz(6)
+
+  user                   Users                    @relation(fields: [user_id], references: [user_id])
+  lead                   Leads?                   @relation(fields: [uuid_rd], references: [uuid_rd])
+  tipoStatus             TiposStatus?             @relation(fields: [status_id], references: [id])
+  contrato               Contratos?               @relation(fields: [contrato_id], references: [id])
+  nichoVendas            NichoVendas?             @relation(fields: [nicho_id], references: [id])
+  perfilExecucao         PerfilExecucaoMentorado? @relation(fields: [perfil_execucao_id], references: [id])
+  jornadas               Jornada[]
+  jornadaReports         JornadaReport[]
+  historicoProdutos      HistoricoProduto[]
+  historicoEspecialistas HistoricoEspecialista[]
+  historicoCs            HistoricoCs[]
+
+  @@map("Mentorados")
+}
+
+/// Hub: model HistoricoEspecialista. Vínculo mentorado ↔ especialista (histórico).
+model HistoricoEspecialista {
+  id             Int       @id @default(autoincrement())
+  user_id        Int
+  especialist_id Int
+  start_date     DateTime  @db.Timestamptz(6)
+  end_date       DateTime? @db.Timestamptz(6)
+
+  mentorado Mentorados @relation(fields: [user_id], references: [user_id])
+
+  @@map("HistoricoEspecialista")
+}
+
+/// Hub: model HistoricoCs. Vínculo mentorado ↔ CS (histórico).
+model HistoricoCs {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  cs_id      Int
+  start_date DateTime  @db.Timestamptz(6)
+  end_date   DateTime? @db.Timestamptz(6)
+
+  mentorado Mentorados @relation(fields: [user_id], references: [user_id])
+
+  @@map("HistoricoCs")
+}
+
+/// Hub: model HistoricoProduto. Vínculo mentorado ↔ produto/valor (histórico).
+model HistoricoProduto {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  id_product Int
+  price      Decimal   @db.Decimal
+  start_date DateTime  @db.Timestamptz(6)
+  end_date   DateTime? @db.Timestamptz(6)
+
+  mentorado Mentorados @relation(fields: [user_id], references: [user_id])
+
+  @@map("HistoricoProduto")
+}
+
+/// Hub: model Leads. Origem comercial (CRM / RD Station).
+model Leads {
+  id                  Int       @id @default(autoincrement())
+  uuid_rd             String    @unique
+  name                String
+  phone               String
+  email               String
+  product_name        String?
+  product_id          String?
+  product_value       String?
+  created_at          DateTime  @db.Timestamptz(6)
+  updated_at          DateTime  @db.Timestamptz(6)
+  created_user        Boolean
+  pipeline_name       String
+  pipeline_id         String
+  stage_name          String
+  stage_id            String?
+  address             String?
+  sdr                 String?
+  closer              String
+  gain                String
+  campaign            String?
+  campaign_id         String?
+  source              String?
+  source_id           String?
+  closed_at           DateTime? @db.Timestamptz(6)
+  deal_lost_reason_id String?
+  contact_id          String?
+  id_closer           String?
+
+  produto    Produtos?    @relation(fields: [product_id], references: [product_id])
+  lostReason MotivoPerda? @relation(fields: [deal_lost_reason_id], references: [lost_id])
+  campanha   Campanhas?   @relation(fields: [campaign_id], references: [campaign_id])
+  fonte      Fontes?      @relation(fields: [source_id], references: [source_id])
+  funil      Funil?       @relation(fields: [stage_id], references: [stage_id])
+  contratos  Contratos[]
+  mentorados Mentorados[]
+
+  @@map("Leads")
+}
+
+/// Hub: model Contratos. Valor / billing (valor_bruto, parcelas, pagamento).
+model Contratos {
+  id                       Int       @id @default(autoincrement())
+  lead_id                  Int
+  tipo_pessoa              String // FISICA | JURIDICA
+  nome                     String
+  nome_fantasia            String?
+  cpf                      String?
+  cnpj                     String?
+  rg                       String?
+  data_nascimento          DateTime? @db.Date
+  email                    String
+  telefone_celular         String?
+  telefone_comercial       String?
+  cep                      String?
+  logradouro               String?
+  numero                   String?
+  complemento              String?
+  bairro                   String?
+  cidade                   String?
+  estado                   String?
+  pais                     String?   @default("Brasil")
+  optante_simples          Boolean   @default(false)
+  indicador_ie             String?
+  agencia_publica          Boolean   @default(false)
+  inscricao_estadual       String?
+  inscricao_municipal      String?
+  conta_azul_pessoa_id     String?
+  conta_azul_venda_id      String?
+  data_venda               DateTime  @db.Date
+  categoria_id             String?
+  centro_custo_id          String?
+  vendedor_id              String?
+  conta_financeira_id      String?
+  itens                    Json
+  valor_bruto              Decimal   @db.Decimal(15, 2)
+  desconto_tipo            String? // VALOR | PERCENTUAL
+  desconto_valor           Decimal?  @db.Decimal(15, 2)
+  frete                    Decimal?  @db.Decimal(15, 2)
+  tipo_pagamento           String // CARTAO_CREDITO, BOLETO, PIX...
+  realizou_pagamento       Boolean   @default(false)
+  parcelas                 Json // [{ data_vencimento, valor, descricao }]
+  observacoes              String?   @db.Text
+  observacoes_pagamento    String?   @db.Text
+  nome_produto             String?
+  opcao_condicao_pagamento String?
+  status                   String    @default("PENDENTE")
+  erro_mensagem            String?   @db.Text
+  created_at               DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at               DateTime  @db.Timestamptz(6)
+  created_by               Int // FK Users
+  contract_link            String?
+  bonus                    Json?
+  origin                   String    @default("FINANCEIRO") @db.VarChar(20) // FINANCEIRO | COMERCIAL
+  origin_user_id           Int? // FK Users
+
+  has_second_representative Boolean   @default(false)
+  rep2_tipo_pessoa          String?
+  rep2_nome                 String?
+  rep2_nome_fantasia        String?
+  rep2_cpf                  String?
+  rep2_cnpj                 String?
+  rep2_rg                   String?
+  rep2_data_nascimento      DateTime? @db.Date
+  rep2_email                String?
+  rep2_telefone_celular     String?
+  rep2_telefone_comercial   String?
+  rep2_cep                  String?
+  rep2_logradouro           String?
+  rep2_numero               String?
+  rep2_complemento          String?
+  rep2_bairro               String?
+  rep2_cidade               String?
+  rep2_estado               String?
+  rep2_pais                 String?
+  rep2_optante_simples      Boolean?  @default(false)
+  rep2_indicador_ie         String?
+  rep2_inscricao_estadual   String?
+  rep2_inscricao_municipal  String?
+
+  tipo String @default("MENTORIA") @db.VarChar(20) // MENTORIA | IMERSAO
+
+  lead       Leads       @relation(fields: [lead_id], references: [id])
+  usuario    Users       @relation("ContratoCriador", fields: [created_by], references: [user_id])
+  originUser Users?      @relation("ContratoOrigemUsuario", fields: [origin_user_id], references: [user_id])
+  mentorado  Mentorados?
+
+  @@map("Contratos")
+}
+
+/// Hub: model Jornada. Jornada do mentorado.
+model Jornada {
+  id             Int      @id @default(autoincrement())
+  user_id        Int
+  date           DateTime @db.Timestamptz(6)
+  action         String[]
+  description    String
+  status         String // pendente | em_andamento | concluido | pausado | agendado
+  meet_link      String?
+  doc_link       String?
+  recording_link String?
+  type           String // milestone | event | subtask
+  metadata       Json?    @db.JsonB
+  updated_at     DateTime @db.Timestamptz(6)
+
+  mentorado Mentorados      @relation(fields: [user_id], references: [user_id])
+  reports   JornadaReport[]
+
+  @@map("Jornada")
+}
+
+/// Hub: model JornadaReport. Comentários/relatórios sobre a jornada.
+model JornadaReport {
+  id              Int      @id @default(autoincrement())
+  jornada_id      Int
+  user_id         Int
+  comentarista_id Int
+  texto           String   @db.Text
+  tipo            String // engajamento | alerta | observacao | bloqueio
+  visivel_cliente Boolean  @default(false)
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @db.Timestamptz(6)
+
+  jornada      Jornada    @relation(fields: [jornada_id], references: [id])
+  mentorado    Mentorados @relation(fields: [user_id], references: [user_id])
+  comentarista Users      @relation("JornadaReportComentarista", fields: [comentarista_id], references: [user_id])
+
+  @@map("JornadaReport")
+}

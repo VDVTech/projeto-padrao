@@ -1,0 +1,96 @@
+{
+  "_comentario": "EXEMPLO do formato retornado por GET /api/pacote-dados-padrao. Valores são FICTÍCIOS, mas relacionalmente consistentes (os IDs batem entre si). Decimais vêm como string e datas como ISO-8601 (assim o Prisma serializa). Use como contrato entre a rota (backend) e o seed.ts (este pacote).",
+  "versao": "v1",
+  "geradoEm": "2026-05-26T12:00:00.000Z",
+  "amostraSolicitada": 20,
+  "referencia": {
+    "roles": [
+      { "id": 1, "name": "ADMIN", "description": "Administrador", "status": true, "slug": "admin", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 2, "name": "COLABORADOR", "description": "Colaborador interno", "status": true, "slug": "colaborador", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 4, "name": "MENTORADO", "description": "Cliente da mentoria", "status": true, "slug": "mentorado", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "departamentos": [
+      { "id": 1, "departament_name": "MENTORIA", "status": true, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 2, "departament_name": "CS/CX", "status": true, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 3, "departament_name": "COMERCIAL", "status": true, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "posicoes": [
+      { "id": 1, "position_name": "ESPECIALISTA", "status": true, "departament_id": 1, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 2, "position_name": "CS", "status": true, "departament_id": 2, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 3, "position_name": "CLOSER", "status": true, "departament_id": 3, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "squads": [
+      { "id": 1, "name": "Squad Alpha", "description": "Squad de exemplo", "slug": "alpha", "departament_id": 1, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "tiposStatus": [
+      { "id": 1, "slug": "ATIVO", "label": "Ativo", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 2, "slug": "CANCELADO", "label": "Cancelado", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" },
+      { "id": 8, "slug": "ACTIVE", "label": "Ativo (colaborador)", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "produtos": [
+      { "id": 1, "product_name": "VDV Performance", "product_id": "PROD-001", "base_price": "15000.00", "updated_at": "2025-01-01T00:00:00.000Z", "status": true, "full_price_threshold": "15000.00", "tipo_produto": "MENTORIA" }
+    ],
+    "productValues": [
+      { "id": 1, "product_id": 1, "payment_type_id": 1, "minimum_value": "12000.00", "maximum_value": "18000.00", "effective_from": "2025-01-01T00:00:00.000Z", "effective_to": null, "active": true, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "commissionPaymentTypes": [
+      { "id": 1, "code": "CASH", "name": "À vista", "description": "Pagamento à vista", "order": 1, "active": true, "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "nichosVendas": [
+      { "id": 1, "nome": "Moda", "categoria": "Vestuário", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "perfisExecucao": [
+      { "id": 1, "nome": "Executor", "descricao": "Mentorado que executa as tarefas" }
+    ],
+    "funis": [
+      { "id": 1, "pipeline_name": "Funil de Vendas", "pipeline_id": "pipe-001", "stage_id": "stage-001", "stage_name": "Ganho", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "fontes": [
+      { "id": 1, "source_name": "Instagram", "source_id": "src-001", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "campanhas": [
+      { "id": 1, "campaign_name": "Black Friday", "campaign_id": "camp-001", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ],
+    "motivosPerda": [
+      { "id": 1, "lost_name": "Sem orçamento", "lost_id": "lost-001", "updated_at": "2025-01-01T00:00:00.000Z" }
+    ]
+  },
+  "amostra": {
+    "users": [
+      { "user_id": 5, "name": "Financeiro Admin", "username": "fin.admin", "email": "fin@empresa.com", "role_id": 1, "status": "ACTIVE", "description_status": "Ativo", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z", "last_access": "2026-05-20T10:00:00.000Z", "avatar": null },
+      { "user_id": 10, "name": "Ana Especialista", "username": "ana.esp", "email": "ana@empresa.com", "role_id": 2, "status": "ACTIVE", "description_status": "Ativo", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z", "last_access": "2026-05-25T09:00:00.000Z", "avatar": null },
+      { "user_id": 11, "name": "Bruno CS", "username": "bruno.cs", "email": "bruno@empresa.com", "role_id": 2, "status": "ACTIVE", "description_status": "Ativo", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z", "last_access": "2026-05-25T09:00:00.000Z", "avatar": null },
+      { "user_id": 12, "name": "Carla Closer", "username": "carla.closer", "email": "carla@empresa.com", "role_id": 2, "status": "ACTIVE", "description_status": "Ativo", "created_at": "2025-01-01T00:00:00.000Z", "updated_at": "2025-01-01T00:00:00.000Z", "last_access": "2026-05-25T09:00:00.000Z", "avatar": null },
+      { "user_id": 100, "name": "João Mentorado", "username": "joao.mentorado", "email": "joao@cliente.com", "role_id": 4, "status": "ACTIVE", "description_status": "Ativo", "created_at": "2025-06-01T00:00:00.000Z", "updated_at": "2026-05-01T00:00:00.000Z", "last_access": null, "avatar": null }
+    ],
+    "colaboradores": [
+      { "id": 1, "user_id": 10, "position_id": 1, "departament_id": 1, "squad_id": 1, "cs_id": null, "leader_id": null, "google_active": true, "digisac_active": false, "is_kickoff_owner": false, "collab_status_id": 8, "admission_date": "2024-01-10T00:00:00.000Z", "demission_date": null, "atendimentos": { "PAP": ["A", "B"] }, "updated_at": "2026-05-01T00:00:00.000Z" },
+      { "id": 2, "user_id": 11, "position_id": 2, "departament_id": 2, "squad_id": 1, "cs_id": null, "leader_id": null, "google_active": true, "digisac_active": true, "is_kickoff_owner": true, "collab_status_id": 8, "admission_date": "2024-02-15T00:00:00.000Z", "demission_date": null, "atendimentos": null, "updated_at": "2026-05-01T00:00:00.000Z" },
+      { "id": 3, "user_id": 12, "position_id": 3, "departament_id": 3, "squad_id": null, "cs_id": null, "leader_id": null, "google_active": false, "digisac_active": false, "is_kickoff_owner": false, "collab_status_id": 8, "admission_date": "2024-03-20T00:00:00.000Z", "demission_date": null, "atendimentos": null, "updated_at": "2026-05-01T00:00:00.000Z" }
+    ],
+    "mentorados": [
+      { "id": 50, "user_id": 100, "granted": true, "uuid_rd": "rd-uuid-001", "company_name": "João Modas LTDA", "status": true, "status_id": 1, "ml_active": true, "start_date": "2025-06-01T00:00:00.000Z", "end_date": "2026-06-01T00:00:00.000Z", "nps": null, "renovation_date": null, "last_contact_date": "2026-05-10T00:00:00.000Z", "updated_at": "2026-05-10T00:00:00.000Z", "manual_created": false, "contact": "11999990000", "secondary_contact": null, "closer": 12, "contrato_id": 200, "description_recommendation": null, "recommendation": null, "date_recommendation": null, "date_cancellation": null, "especialista_id": 10, "analista_id": null, "nicho_id": 1, "regime_tributario": "SIMPLES_NACIONAL", "aliquota": "6.00", "perfil_execucao_id": 1, "cs_observations": null, "cs_observations_updated_by": null, "cs_observations_updated_at": null, "do_not_activate": false, "do_not_activate_reason": null, "do_not_activate_updated_by": null, "do_not_activate_updated_at": null }
+    ],
+    "historicoEspecialista": [
+      { "id": 1, "user_id": 100, "especialist_id": 10, "start_date": "2025-06-01T00:00:00.000Z", "end_date": null }
+    ],
+    "historicoCs": [
+      { "id": 1, "user_id": 100, "cs_id": 11, "start_date": "2025-06-01T00:00:00.000Z", "end_date": null }
+    ],
+    "historicoProduto": [
+      { "id": 1, "user_id": 100, "id_product": 1, "price": "15000.00", "start_date": "2025-06-01T00:00:00.000Z", "end_date": null }
+    ],
+    "leads": [
+      { "id": 300, "uuid_rd": "rd-uuid-001", "name": "João Mentorado", "phone": "11999990000", "email": "joao@cliente.com", "product_name": "VDV Performance", "product_id": "PROD-001", "product_value": "15000.00", "created_at": "2025-05-01T00:00:00.000Z", "updated_at": "2025-05-20T00:00:00.000Z", "created_user": true, "pipeline_name": "Funil de Vendas", "pipeline_id": "pipe-001", "stage_name": "Ganho", "stage_id": "stage-001", "address": null, "sdr": "SDR Exemplo", "closer": "Carla Closer", "gain": "true", "campaign": "Black Friday", "campaign_id": "camp-001", "source": "Instagram", "source_id": "src-001", "closed_at": "2025-05-20T00:00:00.000Z", "deal_lost_reason_id": null, "contact_id": "contact-001", "id_closer": "rd-closer-001" }
+    ],
+    "contratos": [
+      { "id": 200, "lead_id": 300, "tipo_pessoa": "JURIDICA", "nome": "João Mentorado", "nome_fantasia": "João Modas", "cpf": null, "cnpj": "12345678000190", "rg": null, "data_nascimento": null, "email": "joao@cliente.com", "telefone_celular": "11999990000", "telefone_comercial": null, "cep": "01001000", "logradouro": "Praça da Sé", "numero": "100", "complemento": null, "bairro": "Sé", "cidade": "São Paulo", "estado": "SP", "pais": "Brasil", "optante_simples": true, "indicador_ie": "9", "agencia_publica": false, "inscricao_estadual": null, "inscricao_municipal": null, "conta_azul_pessoa_id": null, "conta_azul_venda_id": null, "data_venda": "2025-05-20T00:00:00.000Z", "categoria_id": null, "centro_custo_id": null, "vendedor_id": null, "conta_financeira_id": null, "itens": [{ "produto": "VDV Performance", "valor": "15000.00" }], "valor_bruto": "15000.00", "desconto_tipo": null, "desconto_valor": null, "frete": null, "tipo_pagamento": "CARTAO_CREDITO", "realizou_pagamento": true, "parcelas": [{ "data_vencimento": "2025-06-20", "valor": "1250.00", "descricao": "Parcela 1/12" }], "observacoes": null, "observacoes_pagamento": null, "nome_produto": "VDV Performance", "opcao_condicao_pagamento": "12x", "status": "CONTRATO_ASSINADO", "erro_mensagem": null, "created_at": "2025-05-20T00:00:00.000Z", "updated_at": "2025-05-21T00:00:00.000Z", "created_by": 5, "contract_link": null, "bonus": null, "origin": "COMERCIAL", "origin_user_id": 12, "has_second_representative": false, "rep2_tipo_pessoa": null, "rep2_nome": null, "rep2_nome_fantasia": null, "rep2_cpf": null, "rep2_cnpj": null, "rep2_rg": null, "rep2_data_nascimento": null, "rep2_email": null, "rep2_telefone_celular": null, "rep2_telefone_comercial": null, "rep2_cep": null, "rep2_logradouro": null, "rep2_numero": null, "rep2_complemento": null, "rep2_bairro": null, "rep2_cidade": null, "rep2_estado": null, "rep2_pais": null, "rep2_optante_simples": false, "rep2_indicador_ie": null, "rep2_inscricao_estadual": null, "rep2_inscricao_municipal": null, "tipo": "MENTORIA" }
+    ],
+    "jornada": [
+      { "id": 400, "user_id": 100, "date": "2025-06-05T00:00:00.000Z", "action": ["kickoff"], "description": "Kickoff realizado", "status": "concluido", "meet_link": null, "doc_link": null, "recording_link": null, "type": "milestone", "metadata": { "numero_jornada": 1 }, "updated_at": "2025-06-05T00:00:00.000Z" }
+    ],
+    "jornadaReport": [
+      { "id": 500, "jornada_id": 400, "user_id": 100, "comentarista_id": 11, "texto": "Mentorado engajado no kickoff.", "tipo": "engajamento", "visivel_cliente": false, "created_at": "2025-06-06T00:00:00.000Z", "updated_at": "2025-06-06T00:00:00.000Z" }
+    ]
+  }
+}

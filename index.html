@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projeto Padrão · Guia para começar — VDV Group</title>
+    <meta
+      name="description"
+      content="Guia simples, do zero, para preparar seu computador, clonar o projeto e deixar o Claude construir o sistema para você. Sem precisar saber programar."
+    />
+    <style>
+      /* ===================== TOKENS ===================== */
+      :root {
+        --amarelo: #ffc600;
+        --amarelo-claro: #ffe066;
+        --roxo: #8249da;
+        --roxo-claro: #9d6dd9;
+        --radius: 14px;
+        --maxw: 1180px;
+        --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+        --sans:
+          "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      html[data-theme="dark"] {
+        --bg: #15131c;
+        --bg-soft: #1c1926;
+        --card: #211d2e;
+        --card-2: #272235;
+        --text: #ece9f3;
+        --text-dim: #a59fb8;
+        --border: #322c44;
+        --code-bg: #0f0d16;
+        --code-text: #e7e3f2;
+        --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+      }
+      html[data-theme="light"] {
+        --bg: #f3efe9;
+        --bg-soft: #ece7df;
+        --card: #ffffff;
+        --card-2: #faf8f4;
+        --text: #17130d;
+        --text-dim: #645d52;
+        --border: #e2dccf;
+        --code-bg: #1c1926;
+        --code-text: #ece9f3;
+        --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--roxo-claro);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 0.88em;
+        background: color-mix(in srgb, var(--roxo) 16%, transparent);
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+
+      /* ===================== TOPBAR ===================== */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(10px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand .dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--amarelo), var(--amarelo-claro));
+        display: grid;
+        place-items: center;
+        color: #17130d;
+        font-weight: 900;
+        font-size: 14px;
+      }
+      .brand small {
+        color: var(--text-dim);
+        font-weight: 600;
+      }
+      .spacer {
+        flex: 1;
+      }
+      .os-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .os-wrap .lbl {
+        font-size: 12px;
+        color: var(--text-dim);
+        font-weight: 700;
+      }
+      .os-picker {
+        display: inline-flex;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+      }
+      .os-picker button,
+      .theme-btn {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        color: var(--text-dim);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .os-picker button.active {
+        background: linear-gradient(135deg, var(--amarelo), var(--amarelo-claro));
+        color: #17130d;
+      }
+      .theme-btn {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        width: 38px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+      }
+
+      /* ===================== LAYOUT ===================== */
+      .layout {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 256px 1fr;
+        gap: 36px;
+        padding: 0 20px;
+      }
+      nav.toc {
+        position: sticky;
+        top: 78px;
+        align-self: start;
+        height: calc(100vh - 100px);
+        overflow-y: auto;
+        padding: 24px 0;
+        font-size: 14px;
+      }
+      nav.toc .grp {
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        font-weight: 800;
+        margin: 18px 0 8px;
+      }
+      nav.toc a {
+        display: block;
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: var(--text-dim);
+        border-left: 2px solid transparent;
+      }
+      nav.toc a:hover {
+        color: var(--text);
+        text-decoration: none;
+        background: var(--card);
+      }
+      nav.toc a.active {
+        color: var(--text);
+        border-left-color: var(--amarelo);
+        background: var(--card);
+        font-weight: 700;
+      }
+      main {
+        padding: 24px 0 80px;
+        min-width: 0;
+      }
+
+      /* ===================== HERO ===================== */
+      .hero {
+        background:
+          radial-gradient(
+            900px 360px at 12% -10%,
+            color-mix(in srgb, var(--roxo) 36%, transparent),
+            transparent
+          ),
+          radial-gradient(
+            700px 320px at 100% 0%,
+            color-mix(in srgb, var(--amarelo) 22%, transparent),
+            transparent
+          ),
+          var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 44px 40px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+      .hero .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--amarelo);
+        background: color-mix(in srgb, var(--amarelo) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--amarelo) 40%, transparent);
+        padding: 5px 12px;
+        border-radius: 999px;
+      }
+      .hero h1 {
+        font-size: clamp(30px, 4.5vw, 46px);
+        margin: 16px 0 10px;
+      }
+      .hero h1 .grad {
+        background: linear-gradient(135deg, var(--amarelo), var(--amarelo-claro));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero p {
+        font-size: 18px;
+        color: var(--text-dim);
+        max-width: 70ch;
+        margin: 0;
+      }
+      .hero .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, var(--amarelo), var(--amarelo-claro));
+        color: #17130d;
+        border-color: transparent;
+      }
+      .btn.primary:hover {
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+      .btn.ghost {
+        background: var(--card-2);
+        color: var(--text);
+      }
+      .btn.ghost:hover {
+        text-decoration: none;
+        border-color: var(--roxo);
+      }
+      .hero .meta {
+        margin-top: 18px;
+        font-size: 14px;
+        color: var(--text-dim);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .hero .meta b {
+        color: var(--text);
+      }
+
+      /* ===================== SECTIONS ===================== */
+      section {
+        scroll-margin-top: 90px;
+        padding: 34px 0 8px;
+        border-top: 1px solid var(--border);
+        margin-top: 30px;
+      }
+      section:first-of-type {
+        border-top: 0;
+        margin-top: 18px;
+      }
+      section > h2 {
+        font-size: 26px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 6px;
+      }
+      .step-num {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--roxo);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 900;
+        display: grid;
+        place-items: center;
+      }
+      section h3 {
+        font-size: 17px;
+        margin: 22px 0 6px;
+      }
+      p,
+      li {
+        color: var(--text);
+      }
+      .lead {
+        color: var(--text-dim);
+        margin-top: 2px;
+        font-size: 16.5px;
+      }
+      ol.big {
+        padding-left: 22px;
+      }
+      ol.big > li {
+        margin: 8px 0;
+      }
+
+      /* ===================== CODE ===================== */
+      .code {
+        position: relative;
+        margin: 12px 0 6px;
+      }
+      .code pre {
+        margin: 0;
+        background: var(--code-bg);
+        color: var(--code-text);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 92px 16px 18px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+      .code pre code {
+        background: transparent;
+        padding: 0;
+      }
+      .code pre .cmt {
+        color: #8a83a3;
+      }
+      .copy {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text-dim);
+        border-radius: 8px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .copy:hover {
+        color: var(--text);
+        border-color: var(--amarelo);
+      }
+      .copy.done {
+        color: #17130d;
+        background: var(--amarelo);
+        border-color: var(--amarelo);
+      }
+      .cap {
+        font-size: 13.5px;
+        color: var(--text-dim);
+        margin: 2px 0 16px;
+      }
+      .cap b {
+        color: var(--text);
+      }
+
+      /* ===================== OS BLOCKS ===================== */
+      .os {
+        display: none;
+      }
+      html[data-os="windows"] .os-windows,
+      html[data-os="macos"] .os-macos,
+      html[data-os="linux"] .os-linux {
+        display: block;
+      }
+      .os-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--amarelo);
+        margin-bottom: 4px;
+      }
+
+      /* ===================== CALLOUTS ===================== */
+      .note,
+      .warn,
+      .tip {
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 16px 0;
+        border: 1px solid var(--border);
+        font-size: 14.5px;
+      }
+      .note {
+        background: color-mix(in srgb, var(--roxo) 12%, var(--card));
+        border-color: color-mix(in srgb, var(--roxo) 45%, transparent);
+      }
+      .warn {
+        background: color-mix(in srgb, #e5484d 12%, var(--card));
+        border-color: color-mix(in srgb, #e5484d 45%, transparent);
+      }
+      .tip {
+        background: color-mix(in srgb, var(--amarelo) 14%, var(--card));
+        border-color: color-mix(in srgb, var(--amarelo) 45%, transparent);
+      }
+      .note b,
+      .warn b,
+      .tip b {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* ===================== BIG HIGHLIGHT ===================== */
+      .highlight {
+        background: linear-gradient(
+          135deg,
+          color-mix(in srgb, var(--roxo) 22%, var(--card)),
+          var(--card)
+        );
+        border: 1px solid color-mix(in srgb, var(--roxo) 45%, transparent);
+        border-radius: 18px;
+        padding: 22px 24px;
+        margin: 18px 0;
+        font-size: 17px;
+      }
+      .highlight b {
+        color: var(--amarelo);
+      }
+
+      /* ===================== CARDS / GRID ===================== */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin: 16px 0;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease;
+      }
+      a.card:hover {
+        text-decoration: none;
+        transform: translateY(-3px);
+        border-color: var(--amarelo);
+      }
+      .card .ic {
+        font-size: 22px;
+      }
+      .card .tag {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--roxo-claro);
+      }
+      .card h4 {
+        margin: 8px 0 4px;
+        font-size: 16px;
+        color: var(--text);
+      }
+      .card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--text-dim);
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+      .checklist li {
+        padding: 6px 0 6px 30px;
+        position: relative;
+      }
+      .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        color: #17130d;
+        background: var(--amarelo);
+        width: 20px;
+        height: 20px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      kbd {
+        font-family: var(--mono);
+        background: var(--card-2);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 12px;
+      }
+
+      /* ===================== FAQ ===================== */
+      .faq details {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 4px 16px;
+        margin: 10px 0;
+      }
+      .faq summary {
+        cursor: pointer;
+        font-weight: 700;
+        padding: 12px 0;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "+";
+        color: var(--amarelo);
+        font-weight: 900;
+        font-size: 20px;
+      }
+      .faq details[open] summary::after {
+        content: "–";
+      }
+      .faq details > p {
+        margin: 0 0 14px;
+        color: var(--text-dim);
+        font-size: 15px;
+      }
+
+      footer {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 30px 20px 60px;
+        color: var(--text-dim);
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      /* ===================== RESPONSIVE ===================== */
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        nav.toc {
+          display: none;
+        }
+        .hero {
+          padding: 32px 22px;
+        }
+        .os-wrap .lbl {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== TOPBAR ===================== -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">
+          <span class="dot">V</span>
+          Projeto Padrão <small>· VDV Group</small>
+        </span>
+        <span class="spacer"></span>
+        <span class="os-wrap">
+          <span class="lbl">Seu sistema:</span>
+          <span class="os-picker" id="osPicker" title="Selecione seu sistema operacional">
+            <button data-os="windows">Windows</button>
+            <button data-os="macos">macOS</button>
+            <button data-os="linux">Linux</button>
+          </span>
+        </span>
+        <button class="theme-btn" id="themeBtn" title="Alternar tema claro/escuro">🌗</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- ===================== TOC ===================== -->
+      <nav class="toc" id="toc">
+        <div class="grp">Comece aqui</div>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#antes">Antes de começar</a>
+        <a href="#terminal">O que é o terminal</a>
+        <div class="grp">Preparar o computador</div>
+        <a href="#git">1 · Instalar o Git</a>
+        <a href="#node">2 · Instalar o Node.js</a>
+        <a href="#claude-install">3 · Instalar o Claude Code</a>
+        <a href="#github">4 · Conta no GitHub</a>
+        <a href="#clonar">5 · Baixar este projeto</a>
+        <div class="grp">Construir com o Claude</div>
+        <a href="#claude-login">6 · Entrar no Claude Code</a>
+        <a href="#pedir">7 · Pedir pro Claude criar</a>
+        <div class="grp">Ajuda</div>
+        <a href="#faq">Dúvidas comuns</a>
+        <a href="#docs">Documentos &amp; padrões</a>
+      </nav>
+
+      <!-- ===================== MAIN ===================== -->
+      <main>
+        <div class="hero">
+          <span class="badge">Guia para começar · sem saber programar</span>
+          <h1>Tenha uma ideia. O <span class="grad">Claude</span> constrói pra você.</h1>
+          <p>
+            Este guia te leva, passo a passo, a preparar o seu computador e baixar
+            o nosso projeto-base. A partir daí, você conversa em português com o
+            Claude — uma inteligência artificial — e ela escreve o sistema seguindo
+            os padrões da empresa. Você não precisa saber nada de programação.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="#como-funciona">▶ Entender em 1 minuto</a>
+            <a class="btn ghost" href="#git">🛠️ Ir direto pra preparação</a>
+          </div>
+          <div class="meta">
+            <span>⏱️ <b>~20 minutos</b>, só na primeira vez</span>
+            <span>💻 Funciona em <b>Windows</b>, macOS e Linux</span>
+            <span>🙋 Sem experiência técnica</span>
+          </div>
+        </div>
+
+        <div class="tip">
+          <b>👆 Primeiro: confirme seu sistema no topo da página</b>
+          No canto superior direito está escrito "Seu sistema". Como a maioria usa
+          <b>Windows</b>, ele já vem selecionado. Os comandos abaixo se ajustam
+          sozinhos ao que estiver marcado ali.
+        </div>
+
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona">
+          <h2>Como funciona</h2>
+          <p class="lead">São três momentos. Os dois primeiros você faz uma vez só. O terceiro se repete sempre que tiver uma ideia nova.</p>
+          <div class="grid">
+            <div class="card">
+              <div class="ic">🛠️</div>
+              <span class="tag">UMA VEZ</span>
+              <h4>1. Prepara o computador</h4>
+              <p>Você instala 3 programinhas gratuitos (Git, Node e o Claude Code). É só copiar e colar comandos — o guia mostra cada um.</p>
+            </div>
+            <div class="card">
+              <div class="ic">📥</div>
+              <span class="tag">UMA VEZ</span>
+              <h4>2. Baixa o projeto-base</h4>
+              <p>Você "clona" (baixa) este repositório. Ele tem as instruções e os padrões que o Claude vai seguir.</p>
+            </div>
+            <div class="card">
+              <div class="ic">💬</div>
+              <span class="tag">SEMPRE</span>
+              <h4>3. Conversa com o Claude</h4>
+              <p>Você descreve sua ideia em português. O Claude cria o projeto, escreve o código e te explica tudo de forma simples.</p>
+            </div>
+          </div>
+          <div class="highlight">
+            🤖 <b>O seu papel é descrever o que você quer.</b> Quem programa é o
+            Claude. Se algo der errado, você copia a mensagem e cola pra ele — ele
+            conserta. Pense nele como um desenvolvedor que trabalha com você.
+          </div>
+        </section>
+
+        <!-- ANTES -->
+        <section id="antes">
+          <h2>Antes de começar</h2>
+          <p class="lead">Você só precisa de:</p>
+          <ul>
+            <li>Um computador com <b>Windows</b> (10 ou 11), macOS ou Linux.</li>
+            <li>Seu e-mail da empresa (<code>@vdvgroup.com.br</code>).</li>
+            <li>Permissão para instalar programas (se for o PC da empresa e travar, chame a Tecnologia).</li>
+            <li>Uma conta do Claude — falamos disso no passo 6. Em caso de dúvida, pergunte ao time de Tecnologia qual conta usar.</li>
+          </ul>
+          <div class="note">
+            <b>Calma 🙂</b>
+            Não decore nada. Vá fazendo na ordem, um passo de cada vez. Tudo que
+            você precisa é copiar, colar e apertar Enter.
+          </div>
+
+          <h3>Glossário rápido (pra não travar em nenhuma palavra)</h3>
+          <div class="faq">
+            <details>
+              <summary>Repositório (ou "repo")</summary>
+              <p>Uma pasta de projeto guardada no GitHub (na internet). "Clonar" é baixar uma cópia dela pro seu computador.</p>
+            </details>
+            <details>
+              <summary>Terminal / PowerShell</summary>
+              <p>O programa onde você cola comandos e aperta Enter. No Windows ele se chama PowerShell. Tem uma seção só sobre isso logo abaixo.</p>
+            </details>
+            <details>
+              <summary>Comando</summary>
+              <p>Uma linha de texto que você cola no terminal para o computador fazer algo (instalar um programa, baixar um projeto…).</p>
+            </details>
+            <details>
+              <summary>Git, Node.js e Claude Code</summary>
+              <p>Os 3 programas que você instala uma vez só: o <b>Git</b> baixa projetos, o <b>Node.js</b> é a base que faz tudo rodar, e o <b>Claude Code</b> é a IA que programa pra você.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- TERMINAL -->
+        <section id="terminal">
+          <h2>O que é o "terminal" (e como usar)</h2>
+          <p class="lead">Vários passos pedem para "rodar um comando no terminal". Parece técnico, mas é simples.</p>
+          <p>
+            O <b>terminal</b> é um programa onde você digita (ou cola) uma linha de
+            texto e aperta Enter para o computador executar. No
+            <b>Windows</b> ele se chama <b>PowerShell</b>.
+          </p>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows — como abrir o PowerShell</span>
+            <ol class="big">
+              <li>Aperte a tecla <kbd>⊞ Windows</kbd> do teclado.</li>
+              <li>Comece a digitar <b>PowerShell</b>.</li>
+              <li>Clique em <b>Windows PowerShell</b> que aparecer na lista.</li>
+              <li>Abre uma janela azul (ou preta) com texto. É ali que você cola os comandos.</li>
+            </ol>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS — como abrir o Terminal</span>
+            <ol class="big">
+              <li>Aperte <kbd>⌘ Command</kbd> + <kbd>Espaço</kbd>.</li>
+              <li>Digite <b>Terminal</b> e aperte Enter.</li>
+            </ol>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux — como abrir o Terminal</span>
+            <ol class="big">
+              <li>Aperte <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> (na maioria das distribuições).</li>
+            </ol>
+          </div>
+
+          <h3>Como rodar um comando (vale para todos os passos)</h3>
+          <ol class="big">
+            <li>No guia, clique no botão <b>Copiar</b> do quadro escuro do comando.</li>
+            <li>Vá até a janela do terminal e <b>cole</b> (no Windows: clique com o botão direito do mouse, ou <kbd>Ctrl</kbd>+<kbd>V</kbd>).</li>
+            <li>Aperte <kbd>Enter</kbd> e espere terminar (pode levar alguns minutos).</li>
+          </ol>
+          <div class="tip">
+            <b>Apareceu texto vermelho ou um erro?</b>
+            É normal e não quebra nada. Mais pra frente, quando estiver com o Claude
+            aberto, é só copiar a mensagem inteira e colar pra ele — o Claude
+            entende e resolve.
+          </div>
+        </section>
+
+        <!-- 1 GIT -->
+        <section id="git">
+          <h2><span class="step-num">1</span> Instalar o Git</h2>
+          <p class="lead">O Git é o programa que permite "baixar" projetos da internet (da empresa) para o seu computador.</p>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows</span>
+            <p>No PowerShell, cole o comando abaixo e aperte Enter:</p>
+            <div class="code"><pre><code>winget install --id Git.Git -e --source winget</code></pre></div>
+            <p class="cap"><b>O que isso faz:</b> instala o Git automaticamente. Se aparecer uma pergunta de permissão, aceite.</p>
+            <div class="note">
+              <b>Não funcionou?</b>
+              Baixe o instalador em
+              <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>,
+              abra o arquivo e clique em "Próximo / Next" até o fim (pode deixar tudo no padrão).
+            </div>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS</span>
+            <p>No Terminal, cole e aperte Enter:</p>
+            <div class="code"><pre><code>xcode-select --install</code></pre></div>
+            <p class="cap"><b>O que isso faz:</b> instala as ferramentas da Apple que já incluem o Git.</p>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux (Ubuntu / Debian)</span>
+            <div class="code"><pre><code>sudo apt update &amp;&amp; sudo apt install -y git</code></pre></div>
+            <p class="cap"><b>O que isso faz:</b> instala o Git. Ele vai pedir a senha do seu usuário — digite (não aparece nada na tela enquanto digita, é normal) e aperte Enter.</p>
+          </div>
+
+          <h3>Confira se deu certo</h3>
+          <p>Cole este comando e aperte Enter:</p>
+          <div class="code"><pre><code>git --version</code></pre></div>
+          <p class="cap">Se aparecer algo como <code>git version 2.x</code>, deu certo. ✅</p>
+
+          <h3>Diga ao Git quem é você (faça uma vez)</h3>
+          <p>Cole os comandos abaixo, trocando pelo seu nome e e-mail da empresa:</p>
+          <div class="code"><pre><code>git config --global user.name "Seu Nome"
+git config --global user.email "seu.email@vdvgroup.com.br"</code></pre></div>
+          <p class="cap"><b>O que isso faz:</b> serve para identificar quem fez cada alteração nos projetos.</p>
+        </section>
+
+        <!-- 2 NODE -->
+        <section id="node">
+          <h2><span class="step-num">2</span> Instalar o Node.js</h2>
+          <p class="lead">O Node.js é a "base" que faz os sistemas e o próprio Claude Code funcionarem. Use a versão <b>20</b>.</p>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows</span>
+            <p>No PowerShell:</p>
+            <div class="code"><pre><code>winget install OpenJS.NodeJS.LTS</code></pre></div>
+            <p class="cap"><b>O que isso faz:</b> instala o Node.js (versão estável recomendada). Se não funcionar, baixe o instalador em <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> (botão "LTS") e clique em Próximo até o fim.</p>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS</span>
+            <p>Baixe o instalador "LTS" em <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> e abra o arquivo, ou, se usa o Homebrew:</p>
+            <div class="code"><pre><code>brew install node@20</code></pre></div>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux</span>
+            <p>O jeito recomendado é com o <b>nvm</b>. Cole os comandos abaixo, um de cada vez:</p>
+            <div class="code"><pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash</code></pre></div>
+            <p class="cap">Feche e abra o terminal de novo, depois:</p>
+            <div class="code"><pre><code>nvm install 20</code></pre></div>
+          </div>
+
+          <h3>Confira se deu certo</h3>
+          <p><b>Importante:</b> feche a janela do terminal e abra de novo (para ele reconhecer o que foi instalado). Depois cole:</p>
+          <div class="code"><pre><code>node --version</code></pre></div>
+          <p class="cap">Se aparecer algo como <code>v20.x</code>, está pronto. ✅</p>
+        </section>
+
+        <!-- 3 CLAUDE INSTALL -->
+        <section id="claude-install">
+          <h2><span class="step-num">3</span> Instalar o Claude Code</h2>
+          <p class="lead">O Claude Code é o assistente que vai conversar com você e construir os projetos.</p>
+          <p>Com o Node.js já instalado (passo anterior), cole no terminal:</p>
+          <div class="code"><pre><code>npm install -g @anthropic-ai/claude-code</code></pre></div>
+          <p class="cap"><b>O que isso faz:</b> instala o Claude Code no seu computador. Pode demorar um pouco.</p>
+
+          <div class="os os-windows">
+            <div class="tip">
+              <b>Dica para Windows</b>
+              Se em algum momento o Claude reclamar do Windows, peça pra Tecnologia
+              ativar o <b>WSL</b> (um "Linux dentro do Windows"). Mas, para começar,
+              o comando acima costuma funcionar normalmente.
+            </div>
+          </div>
+
+          <h3>Confira se deu certo</h3>
+          <div class="code"><pre><code>claude --version</code></pre></div>
+          <p class="cap">Se aparecer um número de versão, está instalado. ✅</p>
+        </section>
+
+        <!-- 4 GITHUB -->
+        <section id="github">
+          <h2><span class="step-num">4</span> Criar conta e entrar no GitHub</h2>
+          <p class="lead">O GitHub é o site onde os projetos da empresa ficam guardados. Você precisa de uma conta e de "conectar" seu computador a ela.</p>
+          <ol class="big">
+            <li>Acesse <a href="https://github.com" target="_blank" rel="noopener">github.com</a> e crie sua conta (ou entre, se já tiver).</li>
+            <li>Peça ao time de Tecnologia para te adicionar à organização da VDV no GitHub.</li>
+            <li>Conecte seu computador. O jeito mais fácil é com o "GitHub CLI". Instale-o:</li>
+          </ol>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows</span>
+            <div class="code"><pre><code>winget install --id GitHub.cli -e</code></pre></div>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS</span>
+            <div class="code"><pre><code>brew install gh</code></pre></div>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux (Ubuntu / Debian)</span>
+            <div class="code"><pre><code>sudo apt install -y gh</code></pre></div>
+          </div>
+
+          <p>Feche e abra o terminal de novo, depois faça login colando:</p>
+          <div class="code"><pre><code>gh auth login</code></pre></div>
+          <p class="cap"><b>O que esperar:</b> ele faz algumas perguntas. Use as setas do teclado e o Enter para escolher: <b>GitHub.com</b> → <b>HTTPS</b> → <b>autenticar pelo navegador (Login with a web browser)</b>. Ele mostra um código e abre o site — cole o código e confirme.</p>
+        </section>
+
+        <!-- 5 CLONAR -->
+        <section id="clonar">
+          <h2><span class="step-num">5</span> Baixar este projeto (clonar)</h2>
+          <p class="lead">"Clonar" é baixar uma cópia do projeto para o seu computador. É daqui que o Claude vai partir.</p>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows</span>
+            <p>Cole os comandos, um de cada vez:</p>
+            <div class="code"><pre><code>cd $HOME
+gh repo clone VDV-Group/projeto-padrao
+cd projeto-padrao</code></pre></div>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS</span>
+            <div class="code"><pre><code>cd ~
+gh repo clone VDV-Group/projeto-padrao
+cd projeto-padrao</code></pre></div>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux</span>
+            <div class="code"><pre><code>cd ~
+gh repo clone VDV-Group/projeto-padrao
+cd projeto-padrao</code></pre></div>
+          </div>
+          <p class="cap"><b>O que isso faz:</b> baixa o projeto para a sua pasta de usuário e entra nele. Confirme com a Tecnologia o endereço certo do projeto (a parte <code>VDV-Group/projeto-padrao</code> pode mudar).</p>
+          <div class="note">
+            <b>Onde foi parar?</b>
+            O projeto ficou na sua <b>pasta de usuário</b> (no Windows, algo como
+            <code>C:\Users\SEU-USUÁRIO\projeto-padrao</code>; no macOS/Linux, dentro
+            da sua pasta pessoal). Você já está "dentro" dele pelo terminal — pronto
+            para o próximo passo.
+          </div>
+
+          <div class="tip">
+            <b>✅ Recapitulando: tudo pronto?</b>
+            Antes de seguir, confira que você já fez (uma vez):
+            <ul class="checklist" style="margin-top: 8px">
+              <li>Git instalado e com seu nome/e-mail configurados</li>
+              <li>Node.js 20 instalado</li>
+              <li>Claude Code instalado</li>
+              <li>Conta no GitHub criada e login feito (<code>gh auth login</code>)</li>
+              <li>Projeto baixado (você está dentro da pasta <code>projeto-padrao</code>)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6 CLAUDE LOGIN -->
+        <section id="claude-login">
+          <h2><span class="step-num">6</span> Entrar no Claude Code</h2>
+          <p class="lead">Agora é só ligar o Claude dentro da pasta do projeto.</p>
+          <p>No mesmo terminal (você já está na pasta <code>projeto-padrao</code>), cole:</p>
+          <p class="cap">Fechou o terminal entre os passos? Volte para a pasta antes: abra o terminal e cole <code>cd $HOME\projeto-padrao</code> (no macOS/Linux: <code>cd ~/projeto-padrao</code>).</p>
+          <div class="code"><pre><code>claude</code></pre></div>
+          <p class="cap"><b>O que esperar:</b> na primeira vez, ele pede para fazer login e abre o navegador. Faça o login e volte para o terminal.</p>
+          <p>Se ele não pedir o login sozinho, digite isto e aperte Enter:</p>
+          <div class="code"><pre><code>/login</code></pre></div>
+          <div class="note">
+            <b>Qual conta usar?</b>
+            Pode ser sua assinatura do Claude (Pro/Max) ou a conta da empresa
+            (Anthropic Console). <b>Confirme com a Tecnologia</b> qual usar, para o
+            uso cair na conta certa.
+          </div>
+          <p>Comandos úteis enquanto estiver conversando com o Claude:</p>
+          <ul>
+            <li><kbd>/help</kbd> — mostra os comandos disponíveis.</li>
+            <li><kbd>/clear</kbd> — começa uma conversa nova, do zero.</li>
+            <li>Escreva <b>"sair"</b> ou aperte <kbd>Ctrl</kbd>+<kbd>C</kbd> duas vezes para fechar.</li>
+          </ul>
+        </section>
+
+        <!-- 7 PEDIR -->
+        <section id="pedir">
+          <h2><span class="step-num">7</span> Peça pro Claude criar o seu projeto</h2>
+          <p class="lead">A parte boa: a partir daqui você só conversa. Descreva sua ideia em português e deixe o Claude trabalhar.</p>
+          <p>Com o Claude aberto (passo 6), <b>cole a mensagem abaixo</b>, trocando a parte em <b>[colchetes]</b> pela sua ideia:</p>
+          <div class="code"><pre><code>Quero criar um [site / sistema] que [descreva em uma frase o que ele faz].
+
+Estou começando a partir do projeto-padrao da VDV. Por favor:
+1. Leia o CLAUDE.md e os documentos da pasta docs/ e siga aqueles padrões.
+2. Crie a estrutura do projeto e configure tudo (dependências, estilo da
+   marca, arquivos de exemplo), usando os arquivos da pasta templates/.
+3. Vá me explicando, em linguagem simples, o que está fazendo e o que eu
+   preciso fazer em cada etapa.
+
+Pode começar e me guiar passo a passo.</code></pre></div>
+          <p class="cap"><b>O que vai acontecer:</b> o Claude vai criar as pastas, instalar o necessário e escrever o código sozinho, pedindo sua confirmação quando precisar. Você acompanha e responde em português.</p>
+
+          <div class="highlight">
+            💬 <b>Daqui pra frente, é conversa.</b> Quer mudar uma cor? Adicionar uma
+            tela? Corrigir algo? É só pedir ao Claude com as suas palavras. Não
+            precisa editar código você mesmo.
+          </div>
+
+          <div class="tip">
+            <b>📦 Precisa dos dados da empresa?</b>
+            Se o seu sistema vai usar informações reais da empresa (clientes,
+            mentorados, produtos, valores…), peça ao Claude:
+            <i>"use o Pacote de Dados Padrão para popular o banco"</i> — ele cuida do
+            resto. Você vai precisar de uma chave de acesso; peça ao time de Tecnologia.
+          </div>
+
+          <h3>Dicas para pedir bem</h3>
+          <ul>
+            <li><b>Seja específico:</b> "uma tela de cadastro de clientes com nome, e-mail e telefone" é melhor que "um cadastro".</li>
+            <li><b>Um pedido por vez:</b> peça uma coisa, veja o resultado, depois peça a próxima.</li>
+            <li><b>Deu erro?</b> Copie a mensagem de erro inteira e cole pro Claude com "deu este erro, resolve por favor".</li>
+            <li><b>Quer ver funcionando?</b> Peça: "como eu vejo isso rodando no meu navegador?" — ele te ensina.</li>
+          </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+          <h2>🙋 Dúvidas comuns</h2>
+          <div class="faq">
+            <details>
+              <summary>Eu preciso saber programar?</summary>
+              <p>Não. Seu trabalho é preparar o computador (uma vez) e descrever o que você quer em português. Quem escreve o código é o Claude.</p>
+            </details>
+            <details>
+              <summary>Apareceu um texto vermelho / um erro. Quebrei alguma coisa?</summary>
+              <p>Provavelmente não. Erros são comuns e fazem parte. Se estiver com o Claude aberto, copie a mensagem inteira e cole pra ele — ele explica e resolve. Se foi durante a instalação, tente fechar e abrir o terminal e rodar o comando de novo.</p>
+            </details>
+            <details>
+              <summary>O que é "copiar e colar" no terminal mesmo?</summary>
+              <p>Clique em "Copiar" no quadro do comando aqui no guia. Vá na janela do terminal e cole: no Windows, clique com o botão direito do mouse (ou aperte Ctrl+V). Depois aperte Enter.</p>
+            </details>
+            <details>
+              <summary>O comando ficou "parado". E agora?</summary>
+              <p>Muitos comandos levam alguns minutos (estão baixando ou instalando). Espere. Só se preocupe se ficar travado por muito tempo sem nada mudar na tela — aí feche o terminal, abra de novo e tente outra vez.</p>
+            </details>
+            <details>
+              <summary>Está pedindo uma senha e não aparece nada quando digito.</summary>
+              <p>Isso acontece no Linux/macOS por segurança: a senha do seu usuário é digitada "às cegas" (sem mostrar). Digite normalmente e aperte Enter.</p>
+            </details>
+            <details>
+              <summary>É seguro? Posso instalar essas coisas?</summary>
+              <p>Sim. Git, Node.js, GitHub CLI e Claude Code são ferramentas oficiais e amplamente usadas no mundo todo. Se for um computador da empresa e algo pedir permissão de administrador, fale com a Tecnologia.</p>
+            </details>
+            <details>
+              <summary>Onde fica o meu projeto no computador?</summary>
+              <p>Na sua pasta de usuário. No Windows, algo como <code>C:\Users\SEU-USUÁRIO\projeto-padrao</code>; no macOS/Linux, dentro da sua pasta pessoal. Os projetos que o Claude criar a partir dele ficam por perto — é só perguntar a ele "onde ficou o projeto?".</p>
+            </details>
+            <details>
+              <summary>Posso usar os dados reais da empresa (clientes, mentorados)?</summary>
+              <p>Pode — são projetos internos. Existe um "Pacote de Dados Padrão" pronto: peça ao Claude para "usar o Pacote de Dados Padrão para popular o banco". Você vai precisar de uma chave de acesso, que o time de Tecnologia fornece.</p>
+            </details>
+            <details>
+              <summary>Como atualizo o guia/projeto mais tarde?</summary>
+              <p>Abra o terminal na pasta <code>projeto-padrao</code> e cole <code>git pull</code>. Isso baixa a versão mais recente do guia e dos padrões.</p>
+            </details>
+            <details>
+              <summary>Travei num passo e não sei o que fazer.</summary>
+              <p>Sem problema. Anote em qual passo parou e o que apareceu na tela, e chame o time de Tecnologia. Eles destravam rapidinho.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- DOCS -->
+        <section id="docs">
+          <h2>📚 Documentos &amp; padrões</h2>
+          <p class="lead">
+            Estes documentos são, principalmente, <b>para o Claude seguir</b> — você
+            não precisa lê-los para começar. Eles garantem que todo projeto siga o
+            mesmo padrão da empresa. Dê uma olhada se tiver curiosidade.
+          </p>
+          <div class="grid">
+            <a class="card" href="docs/seguranca-de-dados.md">
+              <div class="ic">🔐</div>
+              <h4>Segurança de dados</h4>
+              <p>Como proteger logins, senhas e informações. Regras que o Claude sempre respeita.</p>
+            </a>
+            <a class="card" href="docs/arquitetura-e-estrutura.md">
+              <div class="ic">🏗️</div>
+              <h4>Arquitetura &amp; estrutura</h4>
+              <p>Como o projeto é organizado por dentro.</p>
+            </a>
+            <a class="card" href="docs/estilizacao-e-design-system.md">
+              <div class="ic">🎨</div>
+              <h4>Estilo &amp; visual</h4>
+              <p>As cores e a "cara" da marca, para tudo parecer da mesma empresa.</p>
+            </a>
+            <a class="card" href="docs/bibliotecas-e-tecnologias.md">
+              <div class="ic">📦</div>
+              <h4>Tecnologias</h4>
+              <p>Quais ferramentas usar em cada caso.</p>
+            </a>
+            <a class="card" href="docs/git-commits-e-prs.md">
+              <div class="ic">🔀</div>
+              <h4>Salvando o trabalho</h4>
+              <p>Como o histórico de mudanças é registrado e revisado.</p>
+            </a>
+            <a class="card" href="templates/README.md">
+              <div class="ic">🧩</div>
+              <h4>Modelos prontos</h4>
+              <p>Arquivos de configuração que o Claude reaproveita.</p>
+            </a>
+            <a class="card" href="pacote-dados-padrao/README.md">
+              <div class="ic">📦</div>
+              <h4>Pacote de dados padrão</h4>
+              <p>Os tipos de informação da empresa (clientes, mentorados, valores…) já no formato certo, para o Claude reaproveitar.</p>
+            </a>
+          </div>
+          <div class="note">
+            <b>E se o projeto "vingar"?</b>
+            Como ele já nasceu seguindo os padrões da empresa, juntar o seu projeto
+            ao sistema principal (o "hub") fica simples. Quando chegar a hora, é só
+            combinar com o time de Tecnologia.
+          </div>
+        </section>
+
+        <div class="highlight" style="text-align: center">
+          🚀 <b>Pronto para começar?</b> Vá para o
+          <a href="#git">passo 1 e prepare o computador</a>. Em uns 20 minutos você
+          estará conversando com o Claude. Travou em algo? Chame a Tecnologia — sem
+          estresse.
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <b>Projeto Padrão · VDV Group</b> — guia para começar do zero. Travou em algo
+      ou tem uma sugestão? Fale com o time de Tecnologia.
+    </footer>
+
+    <script>
+      (function () {
+        var docEl = document.documentElement;
+
+        // ---- Tema ----
+        var savedTheme = localStorage.getItem("pp-theme");
+        if (savedTheme) docEl.setAttribute("data-theme", savedTheme);
+        else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches)
+          docEl.setAttribute("data-theme", "light");
+        document.getElementById("themeBtn").addEventListener("click", function () {
+          var next = docEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          docEl.setAttribute("data-theme", next);
+          localStorage.setItem("pp-theme", next);
+        });
+
+        // ---- Seletor de sistema operacional (padrão: Windows) ----
+        function detectOS() {
+          var p = (navigator.userAgent + " " + navigator.platform).toLowerCase();
+          if (p.indexOf("mac") !== -1) return "macos";
+          if (p.indexOf("linux") !== -1 && p.indexOf("android") === -1) return "linux";
+          return "windows"; // padrão para o público principal
+        }
+        var savedOS = localStorage.getItem("pp-os") || detectOS();
+        function setOS(os) {
+          docEl.setAttribute("data-os", os);
+          localStorage.setItem("pp-os", os);
+          var btns = document.querySelectorAll("#osPicker button");
+          for (var i = 0; i < btns.length; i++)
+            btns[i].classList.toggle("active", btns[i].getAttribute("data-os") === os);
+        }
+        setOS(savedOS);
+        document.getElementById("osPicker").addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (b) setOS(b.getAttribute("data-os"));
+        });
+
+        // ---- Botões de copiar ----
+        document.querySelectorAll(".code").forEach(function (block) {
+          var pre = block.querySelector("pre");
+          var btn = document.createElement("button");
+          btn.className = "copy";
+          btn.type = "button";
+          btn.textContent = "Copiar";
+          btn.addEventListener("click", function () {
+            navigator.clipboard.writeText(pre.innerText).then(function () {
+              btn.textContent = "Copiado!";
+              btn.classList.add("done");
+              setTimeout(function () {
+                btn.textContent = "Copiar";
+                btn.classList.remove("done");
+              }, 1400);
+            });
+          });
+          block.appendChild(btn);
+        });
+
+        // ---- TOC ativo conforme a rolagem ----
+        var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+        var map = {};
+        links.forEach(function (a) {
+          var id = a.getAttribute("href").slice(1);
+          var el = document.getElementById(id);
+          if (el) map[id] = a;
+        });
+        var sections = Object.keys(map).map(function (id) {
+          return document.getElementById(id);
+        });
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                links.forEach(function (l) {
+                  l.classList.remove("active");
+                });
+                var a = map[en.target.id];
+                if (a) a.classList.add("active");
+              }
+            });
+          },
+          { rootMargin: "-80px 0px -70% 0px" }
+        );
+        sections.forEach(function (s) {
+          obs.observe(s);
+        });
+      })();
+    </script>
+  </body>
+</html>
