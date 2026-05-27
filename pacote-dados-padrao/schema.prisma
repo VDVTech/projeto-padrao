@@ -1,7 +1,7 @@
 // =============================================================================
 // Pacote de Dados Padrão — schema CANÔNICO (v1)
 // =============================================================================
-// Subconjunto fiel do schema do hub VDV (vdvsistema/prisma/schema.prisma).
+// Subconjunto fiel do schema do hub Pronix (vdvsistema/prisma/schema.prisma).
 // Mantém EXATAMENTE: nomes de model/campo, tipos, @db, enums, @unique, @default
 // e a estratégia de ID (Int autoincrement). É isto que torna a migração futura
 // para o hub quase um `INSERT ... SELECT`.

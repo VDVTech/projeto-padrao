@@ -1,4 +1,4 @@
-# 🔁 Migração do MVP para o hub VDV (v1)
+# 🔁 Migração do MVP para o hub Pronix (v1)
 
 Quando um MVP "vinga", queremos trazer os dados dele para dentro do hub
 (`vdvsistema`). Como o MVP foi modelado com o `schema.prisma` **deste pacote** —

@@ -3,7 +3,7 @@
 > **Para quem é este documento:** desenvolvedores construindo um MVP a partir
 > deste repositório **e** para o Claude Code, que deve tratar estas regras como
 > obrigatórias ao gerar ou revisar código. Os padrões abaixo são os mesmos
-> adotados no hub VDV (`vdvsistema` / `VDVProjetoCentralizador`).
+> adotados no hub Pronix (`vdvsistema` / `VDVProjetoCentralizador`).
 
 > **Regra de ouro:** _seguro por padrão_. Tudo é negado/protegido até que se
 > abra explicitamente. Nunca o contrário.

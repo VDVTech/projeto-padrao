@@ -1,6 +1,6 @@
 # 📖 Dicionário de Dados — Pacote de Dados Padrão (v1)
 
-Cada entidade abaixo é **fiel ao hub VDV** (`vdvsistema/prisma/schema.prisma`):
+Cada entidade abaixo é **fiel ao hub Pronix** (`vdvsistema/prisma/schema.prisma`):
 mesmos nomes de campo, tipos, enums e IDs (`Int @id @default(autoincrement())`).
 
 - **REFERÊNCIA** → vem **completa** no pacote (são lookups pequenos e estáveis;

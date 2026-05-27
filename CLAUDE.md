@@ -4,10 +4,10 @@ Guia para o Claude Code (claude.ai/code) ao trabalhar a partir deste repositóri
 
 ## O que é este repositório
 
-`projeto-padrao` é um **guia de fundação** para construir MVPs na VDV Group. Ele
+`projeto-padrao` é um **guia de fundação** para construir MVPs na Pronix Group. Ele
 **não** é uma aplicação — é documentação + templates de configuração. A pessoa
 clona este repo, lê os documentos e constrói o projeto novo seguindo estes
-padrões. Se o MVP "vingar", a estrutura já estará alinhada ao hub VDV
+padrões. Se o MVP "vingar", a estrutura já estará alinhada ao hub Pronix
 (`VDVProjetoCentralizador` no front, `vdvsistema` no back), tornando a
 integração barata.
 
@@ -46,6 +46,36 @@ trabalho técnico**. Portanto:
   observabilidade **só quando precisar**. Não traga tudo do hub no dia 1.
 - **Idioma:** código, comentários, logs e UI em **pt-BR**.
 
+## Quatro caminhos de construção
+
+Há quatro formas de construir a partir daqui, todas alinhadas ao padrão da empresa.
+Duas são **completas** (sistemas de verdade que integram ao hub) e duas são para
+**protótipos**:
+
+- **Claude Code (caminho principal · completo):** a stack padrão acima (Next.js +
+  NestJS + Prisma). É o que integra de forma barata ao hub.
+- **Google Antigravity (completo · IDE):** IDE agêntica do Google (Gemini 3),
+  **bem próxima do Claude Code** em poder, mas num programa visual. Usa a mesma
+  stack padrão e lê **sozinha** o [`AGENTS.md`](AGENTS.md) da raiz (espelho do
+  `CLAUDE.md`). Se a pessoa usar o **Antigravity**, siga
+  [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) e
+  [`templates/antigravity/`](templates/antigravity/README.md).
+- **Lovable (protótipos com dados):** app montado no navegador (React + Vite +
+  shadcn/ui + Supabase). Diverge da stack no front e no back, mas **mantém** a
+  marca, a segurança e os **nomes de dados canônicos**. Se a pessoa disser que usa
+  ou prefere o **Lovable**, siga [`docs/usando-com-lovable.md`](docs/usando-com-lovable.md)
+  e gere/ajuste o "Conhecimento" e o prompt inicial a partir de
+  [`templates/lovable/`](templates/lovable/README.md). Oriente a ligar **RLS** em
+  todas as tabelas do Supabase e a modelar dados com os nomes do pacote canônico.
+- **Gemini Canvas (protótipo só visual):** front-end no navegador, **sem backend,
+  banco nem login de verdade**. É o degrau mais leve, para validar aparência/fluxo.
+  Se a pessoa usar o **Gemini Canvas**, siga
+  [`docs/usando-com-gemini-canvas.md`](docs/usando-com-gemini-canvas.md) e use
+  [`templates/gemini-canvas/`](templates/gemini-canvas/README.md). Regra rígida:
+  **só dados fictícios** (ferramenta externa, visual) — nunca dados reais ou
+  segredos. Trate o código dele como **referência visual**, não como fundação;
+  reconstrua no padrão (A/B) quando a ideia crescer.
+
 ## Documentos (leia o relevante antes de gerar código)
 
 - [`docs/seguranca-de-dados.md`](docs/seguranca-de-dados.md) — **regras rígidas**
@@ -58,7 +88,17 @@ trabalho técnico**. Portanto:
   instalar (e o que evitar).
 - [`docs/git-commits-e-prs.md`](docs/git-commits-e-prs.md) — Conventional Commits,
   branches, PRs.
-- [`templates/`](templates/README.md) — arquivos de config prontos para copiar.
+- [`docs/usando-com-lovable.md`](docs/usando-com-lovable.md) — guia para construir
+  no **Lovable** (segurança no Supabase/RLS, marca e dados alinhados ao padrão).
+- [`docs/usando-com-gemini-canvas.md`](docs/usando-com-gemini-canvas.md) — guia
+  para prototipar a parte **visual** no **Gemini Canvas** (sem backend; só dados
+  fictícios).
+- [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) — guia para
+  desenvolver no **Google Antigravity** (IDE agêntica): instalar, clonar, dev contínuo.
+- [`AGENTS.md`](AGENTS.md) — padrões "cross-tool" lidos automaticamente pelo
+  Antigravity (e outros); mantido em sincronia com este `CLAUDE.md`.
+- [`templates/`](templates/README.md) — arquivos de config prontos para copiar
+  (frontend, backend, `lovable/`, `gemini-canvas/` e `antigravity/`).
 - [`pacote-dados-padrao/`](pacote-dados-padrao/README.md) — entidades de dados
   canônicas (schema + dicionário + mapeamento) para alinhar o MVP ao hub. Os dados
   reais NÃO ficam aqui: são baixados sob demanda por uma rota autenticada do backend.

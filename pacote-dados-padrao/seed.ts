@@ -2,7 +2,7 @@
  * =============================================================================
  * Pacote de Dados Padrão — seed.ts (v1)
  * =============================================================================
- * Baixa o "Pacote de Dados Padrão" pela ROTA AUTENTICADA do backend (hub VDV)
+ * Baixa o "Pacote de Dados Padrão" pela ROTA AUTENTICADA do backend (hub Pronix)
  * e popula o banco do SEU MVP com estruturas idênticas às do hub.
  *
  * É IDEMPOTENTE: roda quantas vezes quiser (usa `upsert` por chave primária,

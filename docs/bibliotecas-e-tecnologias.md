@@ -1,6 +1,6 @@
 # 📚 Bibliotecas e Tecnologias Recomendadas
 
-> Stack de referência baseado no que o hub VDV usa hoje
+> Stack de referência baseado no que o hub Pronix usa hoje
 > (`VDVProjetoCentralizador` no frontend, `vdvsistema` no backend).
 >
 > **Filosofia para MVP:** comece com o **núcleo essencial** (marcado com ⭐) e

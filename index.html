@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Projeto Padrão · Guia para começar — VDV Group</title>
+    <title>Projeto Padrão · Guia para começar — Pronix Group</title>
     <meta
       name="description"
       content="Guia simples, do zero, para preparar seu computador, clonar o projeto e deixar o Claude construir o sistema para você. Sem precisar saber programar."
@@ -629,8 +629,8 @@
     <header class="topbar">
       <div class="topbar-inner">
         <span class="brand">
-          <span class="dot">V</span>
-          Projeto Padrão <small>· VDV Group</small>
+          <span class="dot">P</span>
+          Projeto Padrão <small>· Pronix Group</small>
         </span>
         <span class="spacer"></span>
         <span class="os-wrap">
@@ -650,17 +650,23 @@
       <nav class="toc" id="toc">
         <div class="grp">Comece aqui</div>
         <a href="#como-funciona">Como funciona</a>
+        <a href="#caminhos">Escolha seu caminho</a>
         <a href="#antes">Antes de começar</a>
         <a href="#terminal">O que é o terminal</a>
-        <div class="grp">Preparar o computador</div>
+        <div class="grp">Caminho A · Claude Code</div>
         <a href="#git">1 · Instalar o Git</a>
         <a href="#node">2 · Instalar o Node.js</a>
         <a href="#claude-install">3 · Instalar o Claude Code</a>
         <a href="#github">4 · Conta no GitHub</a>
         <a href="#clonar">5 · Baixar este projeto</a>
-        <div class="grp">Construir com o Claude</div>
         <a href="#claude-login">6 · Entrar no Claude Code</a>
         <a href="#pedir">7 · Pedir pro Claude criar</a>
+        <div class="grp">Caminho B · Lovable</div>
+        <a href="#lovable">Construir no Lovable</a>
+        <div class="grp">Caminho C · Gemini Canvas</div>
+        <a href="#gemini">Protótipo visual</a>
+        <div class="grp">Caminho D · Antigravity</div>
+        <a href="#antigravity">Desenvolver no Antigravity</a>
         <div class="grp">Ajuda</div>
         <a href="#faq">Dúvidas comuns</a>
         <a href="#docs">Documentos &amp; padrões</a>
@@ -680,6 +686,9 @@
           <div class="cta">
             <a class="btn primary" href="#como-funciona">▶ Entender em 1 minuto</a>
             <a class="btn ghost" href="#git">🛠️ Ir direto pra preparação</a>
+            <a class="btn ghost" href="#lovable">💗 Prefiro usar o Lovable</a>
+            <a class="btn ghost" href="#gemini">✨ Só um protótipo visual</a>
+            <a class="btn ghost" href="#antigravity">🪐 Usar o Antigravity</a>
           </div>
           <div class="meta">
             <span>⏱️ <b>~20 minutos</b>, só na primeira vez</span>
@@ -723,6 +732,40 @@
             🤖 <b>O seu papel é descrever o que você quer.</b> Quem programa é o
             Claude. Se algo der errado, você copia a mensagem e cola pra ele — ele
             conserta. Pense nele como um desenvolvedor que trabalha com você.
+          </div>
+        </section>
+
+        <!-- CAMINHOS -->
+        <section id="caminhos">
+          <h2>Escolha seu caminho</h2>
+          <p class="lead">Há <b>quatro</b> formas de construir, todas seguindo os padrões da Pronix. Duas constroem <b>sistemas de verdade</b> (Claude Code e Google Antigravity) e duas montam <b>protótipos rápidos</b> (Lovable e Gemini Canvas). Escolha pela sua situação — dá para trocar depois.</p>
+          <div class="grid">
+            <a class="card" href="#git">
+              <span class="tag">CAMINHO A · RECOMENDADO</span>
+              <h4>🤖 Claude Code (no computador)</h4>
+              <p>Mais poderoso e o <b>caminho principal</b> para sistemas que vão crescer e, um dia, se juntar ao sistema central da empresa. Precisa preparar o computador uma vez (passos 1 a 7).</p>
+            </a>
+            <a class="card" href="#lovable">
+              <span class="tag">CAMINHO B · PROTÓTIPO COM DADOS</span>
+              <h4>💗 Lovable (no navegador)</h4>
+              <p>Não instala nada: você conversa em português no <b>navegador</b>. Tem banco de dados e login — bom para um protótipo que já <b>guarda informações</b>.</p>
+            </a>
+            <a class="card" href="#gemini">
+              <span class="tag">CAMINHO C · SÓ VISUAL</span>
+              <h4>✨ Gemini Canvas (no navegador)</h4>
+              <p>O mais leve: monta a <b>aparência e o fluxo de telas</b> na hora, sem backend. Ideal como <b>ponto de partida</b> para validar a ideia visualmente.</p>
+            </a>
+            <a class="card" href="#antigravity">
+              <span class="tag">CAMINHO D · SISTEMA (IDE)</span>
+              <h4>🪐 Google Antigravity</h4>
+              <p>Um <b>programa visual</b> (IDE) com agentes de IA do Google. Constrói <b>sistema de verdade</b>, parecido com o Claude Code — você instala no computador e desenvolve ali.</p>
+            </a>
+          </div>
+          <div class="note">
+            <b>Os quatro seguem a "cara" e as regras da Pronix.</b>
+            Para um protótipo, comece leve (Gemini Canvas ou Lovable). Para um
+            sistema de verdade, vá de Claude Code ou Google Antigravity. Se o
+            protótipo "vingar", dá para subir o degrau sem recomeçar do zero.
           </div>
         </section>
 
@@ -909,7 +952,7 @@ git config --global user.email "seu.email@vdvgroup.com.br"</code></pre></div>
           <p class="lead">O GitHub é o site onde os projetos da empresa ficam guardados. Você precisa de uma conta e de "conectar" seu computador a ela.</p>
           <ol class="big">
             <li>Acesse <a href="https://github.com" target="_blank" rel="noopener">github.com</a> e crie sua conta (ou entre, se já tiver).</li>
-            <li>Peça ao time de Tecnologia para te adicionar à organização da VDV no GitHub.</li>
+            <li>Peça ao time de Tecnologia para te adicionar à organização da Pronix no GitHub.</li>
             <li>Conecte seu computador. O jeito mais fácil é com o "GitHub CLI". Instale-o:</li>
           </ol>
 
@@ -940,22 +983,22 @@ git config --global user.email "seu.email@vdvgroup.com.br"</code></pre></div>
             <span class="os-label">Windows</span>
             <p>Cole os comandos, um de cada vez:</p>
             <div class="code"><pre><code>cd $HOME
-gh repo clone VDV-Group/projeto-padrao
+gh repo clone Pronix-Group/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
           <div class="os os-macos">
             <span class="os-label">macOS</span>
             <div class="code"><pre><code>cd ~
-gh repo clone VDV-Group/projeto-padrao
+gh repo clone Pronix-Group/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
           <div class="os os-linux">
             <span class="os-label">Linux</span>
             <div class="code"><pre><code>cd ~
-gh repo clone VDV-Group/projeto-padrao
+gh repo clone Pronix-Group/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
-          <p class="cap"><b>O que isso faz:</b> baixa o projeto para a sua pasta de usuário e entra nele. Confirme com a Tecnologia o endereço certo do projeto (a parte <code>VDV-Group/projeto-padrao</code> pode mudar).</p>
+          <p class="cap"><b>O que isso faz:</b> baixa o projeto para a sua pasta de usuário e entra nele. Confirme com a Tecnologia o endereço certo do projeto (a parte <code>Pronix-Group/projeto-padrao</code> pode mudar).</p>
           <div class="note">
             <b>Onde foi parar?</b>
             O projeto ficou na sua <b>pasta de usuário</b> (no Windows, algo como
@@ -1008,7 +1051,7 @@ cd projeto-padrao</code></pre></div>
           <p>Com o Claude aberto (passo 6), <b>cole a mensagem abaixo</b>, trocando a parte em <b>[colchetes]</b> pela sua ideia:</p>
           <div class="code"><pre><code>Quero criar um [site / sistema] que [descreva em uma frase o que ele faz].
 
-Estou começando a partir do projeto-padrao da VDV. Por favor:
+Estou começando a partir do projeto-padrao da Pronix. Por favor:
 1. Leia o CLAUDE.md e os documentos da pasta docs/ e siga aqueles padrões.
 2. Crie a estrutura do projeto e configure tudo (dependências, estilo da
    marca, arquivos de exemplo), usando os arquivos da pasta templates/.
@@ -1041,6 +1084,181 @@ Pode começar e me guiar passo a passo.</code></pre></div>
           </ul>
         </section>
 
+        <!-- LOVABLE -->
+        <section id="lovable">
+          <h2>💗 Caminho B · Construir no Lovable</h2>
+          <p class="lead">Prefere não instalar nada? O <a href="https://lovable.dev" target="_blank" rel="noopener">Lovable</a> monta o app conversando em português, <b>tudo no navegador</b>. É ótimo para protótipos e telas rápidas.</p>
+
+          <div class="note">
+            <b>Este caminho substitui os passos 1 a 7.</b>
+            Aqui você <b>não</b> precisa instalar Git, Node nem o Claude Code. É só
+            o navegador. Os padrões da Pronix (cores, segurança, nomes de dados)
+            entram pelo arquivo de "Conhecimento" no passo 3.
+          </div>
+
+          <h3>1 · Crie sua conta no Lovable</h3>
+          <p>Acesse <a href="https://lovable.dev" target="_blank" rel="noopener">lovable.dev</a> e crie a conta com seu e-mail da empresa. <b>Confirme com o time de Tecnologia</b> qual conta ou plano usar.</p>
+
+          <h3>2 · Crie um projeto novo</h3>
+          <p>Dentro do Lovable, clique para criar um projeto novo. É onde você vai conversar e ver o app sendo montado ao vivo.</p>
+
+          <h3>3 · Cole o "Conhecimento" do projeto</h3>
+          <p>
+            O Lovable tem uma área de <b>instruções fixas</b> (procure por
+            <b>"Knowledge"</b> ou <b>"Project settings"</b>) — é o equivalente ao
+            que o Claude Code lê no projeto. Abra o arquivo
+            <a href="templates/lovable/conhecimento-lovable.md">templates/lovable/conhecimento-lovable.md</a>,
+            <b>copie tudo</b> e cole ali. Isso faz o Lovable já seguir a marca, a
+            segurança e os nomes de dados da Pronix.
+          </p>
+
+          <h3>4 · Descreva sua ideia</h3>
+          <p>No chat do Lovable, cole a mensagem abaixo trocando a parte em <b>[colchetes]</b> pela sua ideia:</p>
+          <div class="code"><pre><code>Quero criar um [site / sistema / protótipo] que [descreva em uma frase o que ele faz].
+
+Estou na Pronix e já colei o Conhecimento do projeto nas instruções. Por favor:
+1. Siga aquele Conhecimento: marca (amarelo #FFC600 e roxo #8249DA via tokens
+   semânticos), dark mode automático, shadcn/ui, ícones lucide e textos em pt-BR.
+2. Comece pelo núcleo essencial das telas. Sem complexidade que eu não pedi.
+3. Me explique, em linguagem simples, o que você fez e o que vem a seguir.
+
+Pode começar.</code></pre></div>
+          <p class="cap">O texto completo (com mensagens para banco de dados e publicação) está em <a href="templates/lovable/prompt-inicial.md">templates/lovable/prompt-inicial.md</a>.</p>
+
+          <h3>5 · Quando precisar guardar dados</h3>
+          <p>
+            Para salvar informações (cadastros, etc.), peça ao Lovable para
+            <b>conectar o Supabase</b> (o banco de dados dele) e para
+            <b>criar as tabelas seguindo o padrão de dados da Pronix</b> e
+            <b>ligar a segurança (RLS) em todas as tabelas</b>. O Conhecimento do
+            passo 3 já orienta isso.
+          </p>
+
+          <h3>6 · Conecte ao GitHub</h3>
+          <p>No editor do Lovable, use <b>"Connect to GitHub"</b> para guardar o histórico do projeto. É o que permite, lá na frente, trazer o projeto para o padrão principal da empresa. Combine o repositório com a Tecnologia.</p>
+
+          <div class="highlight">
+            💬 <b>Daqui pra frente é conversa</b>, igual ao Claude. Quer mudar uma
+            cor, adicionar uma tela, corrigir algo? É só pedir ao Lovable com as
+            suas palavras.
+          </div>
+
+          <div class="tip">
+            <b>Quer entender tudo (segurança, dados, como migrar depois)?</b>
+            O guia completo do Lovable está em
+            <a href="docs/usando-com-lovable.md">docs/usando-com-lovable.md</a>.
+          </div>
+        </section>
+
+        <!-- GEMINI CANVAS -->
+        <section id="gemini">
+          <h2>✨ Caminho C · Protótipo visual no Gemini Canvas</h2>
+          <p class="lead">O caminho mais <b>leve</b>: o <a href="https://gemini.google/overview/canvas/" target="_blank" rel="noopener">Gemini Canvas</a> monta as telas e mostra uma <b>pré-visualização ao vivo</b>, tudo no navegador. Perfeito para ver a ideia "de pé" em minutos.</p>
+
+          <div class="warn">
+            <b>É só aparência — e isso é de propósito.</b>
+            O Gemini Canvas <b>não tem banco de dados nem login de verdade</b>: o que
+            parece "salvo" some ao recarregar. Por ser uma ferramenta externa,
+            <b>nunca</b> cole dados reais da empresa nem senhas — use só dados de
+            exemplo (fictícios). Quando precisar guardar informações, suba para o
+            Lovable (Caminho B) ou o Claude Code (Caminho A).
+          </div>
+
+          <h3>1 · Acesse o Gemini</h3>
+          <p>Entre em <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> com sua conta Google. <b>Confirme com a Tecnologia</b> qual conta usar (uma conta paga dá acesso ao modelo mais capaz).</p>
+
+          <h3>2 · (Recomendado) Crie um "Gem" com o Conhecimento da Pronix</h3>
+          <p>
+            Um <b>Gem</b> é uma versão do Gemini com <b>instruções fixas salvas</b> —
+            o equivalente ao "Conhecimento" do Lovable. Em
+            <b>"Explorar Gems" → "Novo Gem"</b>, cole o conteúdo de
+            <a href="templates/gemini-canvas/conhecimento-gemini-canvas.md">templates/gemini-canvas/conhecimento-gemini-canvas.md</a>
+            e salve. Assim todo protótipo já nasce com a marca e as boas práticas.
+          </p>
+          <p class="cap">Sem Gem? Cole esse mesmo texto <b>no começo da conversa</b>, antes de descrever a ideia.</p>
+
+          <h3>3 · Ligue o Canvas e descreva sua ideia</h3>
+          <p>Ative o <b>Canvas</b> e cole a mensagem abaixo, trocando a parte em <b>[colchetes]</b>:</p>
+          <div class="code"><pre><code>Monte um protótipo VISUAL no Canvas de [descreva em uma frase a ideia / as telas].
+
+Estou na Pronix e quero validar a aparência e o fluxo (sem backend, sem login de
+verdade). Por favor:
+1. Siga o Conhecimento da Pronix: marca (amarelo #FFC600 e roxo #8249DA via tokens),
+   dark mode, componentes no estilo shadcn/ui, ícones lucide e textos em pt-BR.
+2. Use dados de EXEMPLO fictícios, com os nomes de campo do hub (ex.: user_id,
+   company_name, product_name). Nada de dado real.
+3. Comece pelo essencial das telas; me mostre a pré-visualização.
+
+Pode começar.</code></pre></div>
+          <p class="cap">O texto completo (com dicas de como ajustar) está em <a href="templates/gemini-canvas/prompt-inicial.md">templates/gemini-canvas/prompt-inicial.md</a>.</p>
+
+          <h3>4 · Ajuste pela conversa</h3>
+          <p>Peça mudanças com suas palavras ("deixe o botão roxo", "adicione uma tela de lista") e veja o resultado na pré-visualização, na hora.</p>
+
+          <div class="highlight">
+            🪜 <b>Gostou e a ideia "vingou"?</b> Suba o degrau: vá para o
+            <a href="#lovable">Lovable</a> (se precisar guardar dados/login) ou para
+            o <a href="#git">Claude Code</a> (se for virar sistema). Leve o código do
+            Canvas como <b>referência visual</b> — ele te dá um ótimo começo.
+          </div>
+
+          <div class="tip">
+            <b>Quer o passo a passo completo?</b>
+            O guia do Gemini Canvas está em
+            <a href="docs/usando-com-gemini-canvas.md">docs/usando-com-gemini-canvas.md</a>.
+          </div>
+        </section>
+
+        <!-- ANTIGRAVITY -->
+        <section id="antigravity">
+          <h2>🪐 Caminho D · Desenvolver no Google Antigravity</h2>
+          <p class="lead">O <a href="https://antigravity.google" target="_blank" rel="noopener">Google Antigravity</a> é um <b>programa (uma IDE)</b> com agentes de IA — bem parecido com o Claude Code em poder, mas visual. Constrói <b>sistema de verdade</b> e segue os padrões da Pronix sozinho.</p>
+
+          <div class="note">
+            <b>É um caminho completo, como o Claude Code.</b>
+            Antes dele você precisa do <b>Git</b> e do <b>Node.js</b> instalados — são
+            os <a href="#git">passos 1</a> e <a href="#node">2</a> lá de cima. Já fez?
+            Então siga aqui.
+          </div>
+
+          <h3>1 · Baixe e instale o Antigravity</h3>
+          <p>Acesse <a href="https://antigravity.google" target="_blank" rel="noopener">antigravity.google</a>, baixe a versão do seu sistema (<b>Windows</b>, macOS ou Linux) e abra o instalador. É gratuito durante o preview.</p>
+          <p class="cap"><b>O que esperar:</b> no Windows, vá clicando em "Próximo/Next"; no macOS, arraste o app para a pasta Aplicativos.</p>
+
+          <h3>2 · Abra e entre com sua conta Google</h3>
+          <p>Abra o Antigravity e faça login com sua conta Google. <b>Confirme com a Tecnologia</b> qual conta usar, para o uso cair no lugar certo.</p>
+
+          <h3>3 · Baixe (clone) o projeto-base</h3>
+          <p>Na tela inicial do Antigravity, procure por <b>"Clone repository"</b> e informe o endereço do <code>projeto-padrao</code> (confirme com a Tecnologia). Ou, no terminal embutido, cole:</p>
+          <div class="code"><pre><code>gh repo clone Pronix-Group/projeto-padrao</code></pre></div>
+          <p class="cap">Depois use <b>"Open Folder" / "Abrir Pasta"</b> e escolha a pasta <code>projeto-padrao</code>. Já tinha baixado no Caminho A? É só abrir a pasta.</p>
+
+          <h3>4 · Peça pro Antigravity criar o seu projeto</h3>
+          <p>Com o projeto aberto, abra o painel do agente e cole a mensagem abaixo, trocando a parte em <b>[colchetes]</b>:</p>
+          <div class="code"><pre><code>Quero criar um [site / sistema] que [descreva em uma frase o que ele faz].
+
+Estou começando a partir do projeto-padrao da Pronix. Por favor:
+1. Leia o AGENTS.md e os documentos da pasta docs/ e siga aqueles padrões.
+2. Crie a estrutura do projeto e configure tudo, usando os arquivos de templates/.
+3. Vá me explicando, em linguagem simples, o que está fazendo.
+4. Trabalhe em passos pequenos e me mostre o plano antes de mudanças grandes.
+
+Pode começar e me guiar passo a passo.</code></pre></div>
+          <p class="cap">O Antigravity já lê sozinho o arquivo <code>AGENTS.md</code> do projeto (os mesmos padrões do Claude). Esse texto e dicas do dia a dia estão em <a href="templates/antigravity/prompt-inicial.md">templates/antigravity/prompt-inicial.md</a>.</p>
+
+          <div class="highlight">
+            🤖 <b>Daqui pra frente é conversa.</b> O agente planeja, escreve o código,
+            roda e testa — você acompanha, corrige o rumo e aprova. Peça uma coisa de
+            cada vez e revise antes de aprovar mudanças grandes.
+          </div>
+
+          <div class="tip">
+            <b>Quer o passo a passo completo?</b>
+            O guia do Antigravity está em
+            <a href="docs/usando-com-antigravity.md">docs/usando-com-antigravity.md</a>.
+          </div>
+        </section>
+
         <!-- FAQ -->
         <section id="faq">
           <h2>🙋 Dúvidas comuns</h2>
@@ -1048,6 +1266,18 @@ Pode começar e me guiar passo a passo.</code></pre></div>
             <details>
               <summary>Eu preciso saber programar?</summary>
               <p>Não. Seu trabalho é preparar o computador (uma vez) e descrever o que você quer em português. Quem escreve o código é o Claude.</p>
+            </details>
+            <details>
+              <summary>Posso usar o Lovable em vez do Claude Code?</summary>
+              <p>Pode. O Lovable monta apps conversando no navegador, sem instalar nada — é ótimo para protótipos e telas rápidas. O Claude Code é o caminho principal para sistemas que vão crescer. Veja o "<a href="#caminhos">Escolha seu caminho</a>" e a seção "<a href="#lovable">Construir no Lovable</a>".</p>
+            </details>
+            <details>
+              <summary>E o Gemini Canvas, quando usar?</summary>
+              <p>Quando você quer só <b>ver a aparência</b> de uma ideia bem rápido. Ele monta as telas no navegador, mas não tem banco de dados nem login de verdade — é o protótipo mais leve, um ótimo ponto de partida. Use só dados fictícios. Detalhes na seção "<a href="#gemini">Protótipo visual no Gemini Canvas</a>".</p>
+            </details>
+            <details>
+              <summary>Qual a diferença entre o Claude Code e o Google Antigravity?</summary>
+              <p>Os dois constroem <b>sistemas de verdade</b> com o mesmo padrão. O Claude Code funciona no <b>terminal</b>; o Google Antigravity é um <b>programa visual</b> (uma IDE) com agentes de IA do Google (Gemini). Escolha pelo seu conforto. Veja a seção "<a href="#antigravity">Desenvolver no Google Antigravity</a>".</p>
             </details>
             <details>
               <summary>Apareceu um texto vermelho / um erro. Quebrei alguma coisa?</summary>
@@ -1122,6 +1352,21 @@ Pode começar e me guiar passo a passo.</code></pre></div>
               <h4>Salvando o trabalho</h4>
               <p>Como o histórico de mudanças é registrado e revisado.</p>
             </a>
+            <a class="card" href="docs/usando-com-lovable.md">
+              <div class="ic">💗</div>
+              <h4>Usando com o Lovable</h4>
+              <p>Como construir no Lovable seguindo os padrões da Pronix (o "Caminho B").</p>
+            </a>
+            <a class="card" href="docs/usando-com-gemini-canvas.md">
+              <div class="ic">✨</div>
+              <h4>Usando com o Gemini Canvas</h4>
+              <p>Protótipo visual rápido (sem backend) com boas práticas (o "Caminho C").</p>
+            </a>
+            <a class="card" href="docs/usando-com-antigravity.md">
+              <div class="ic">🪐</div>
+              <h4>Usando com o Antigravity</h4>
+              <p>Instalar, clonar e desenvolver na IDE agêntica do Google (o "Caminho D").</p>
+            </a>
             <a class="card" href="templates/README.md">
               <div class="ic">🧩</div>
               <h4>Modelos prontos</h4>
@@ -1151,7 +1396,7 @@ Pode começar e me guiar passo a passo.</code></pre></div>
     </div>
 
     <footer>
-      <b>Projeto Padrão · VDV Group</b> — guia para começar do zero. Travou em algo
+      <b>Projeto Padrão · Pronix Group</b> — guia para começar do zero. Travou em algo
       ou tem uma sugestão? Fale com o time de Tecnologia.
     </footer>
 

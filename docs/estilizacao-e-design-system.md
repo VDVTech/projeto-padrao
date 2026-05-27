@@ -1,6 +1,6 @@
 # 🎨 Estilização e Design System
 
-> Padrão visual do hub VDV. Seguir isto garante que telas de MVPs diferentes
+> Padrão visual do hub Pronix. Seguir isto garante que telas de MVPs diferentes
 > "pareçam da mesma casa" e que o dark mode funcione sem retrabalho.
 
 ---

@@ -1,6 +1,6 @@
-# 🧱 Projeto Padrão — Guia de Fundação para MVPs · VDV Group
+# 🧱 Projeto Padrão — Guia de Fundação para MVPs · Pronix Group
 
-Repositório de **referência** para construir MVPs na VDV Group. Não é uma
+Repositório de **referência** para construir MVPs na Pronix Group. Não é uma
 aplicação: é **documentação + templates de configuração** que refletem os mesmos
 padrões do nosso hub (`VDVProjetoCentralizador` no frontend, `vdvsistema` no
 backend).
@@ -39,7 +39,11 @@ não é leitura obrigatória para começar.
 | [`docs/estilizacao-e-design-system.md`](docs/estilizacao-e-design-system.md) | Paleta da marca, tokens de tema, dark mode, shadcn/ui + CVA + `cn()` |
 | [`docs/bibliotecas-e-tecnologias.md`](docs/bibliotecas-e-tecnologias.md) | Bibliotecas recomendadas (núcleo MVP vs. adicionar depois) |
 | [`docs/git-commits-e-prs.md`](docs/git-commits-e-prs.md) | Conventional Commits, fluxo de branches, padrão de PRs |
-| [`templates/`](templates/README.md) | Arquivos de config prontos (frontend e backend) |
+| [`docs/usando-com-lovable.md`](docs/usando-com-lovable.md) | Como construir no **Lovable** alinhado ao padrão Pronix (segurança no Supabase, dados, migração) |
+| [`docs/usando-com-gemini-canvas.md`](docs/usando-com-gemini-canvas.md) | Como prototipar a parte **visual** no **Gemini Canvas** (sem backend) seguindo boas práticas |
+| [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) | Como desenvolver no **Google Antigravity** (IDE agêntica): instalar, clonar e desenvolvimento contínuo |
+| [`AGENTS.md`](AGENTS.md) | Padrões para agentes "cross-tool" (Antigravity, Cursor…); espelha o `CLAUDE.md` |
+| [`templates/`](templates/README.md) | Arquivos de config prontos (frontend, backend, Lovable, Gemini Canvas e Antigravity) |
 | [`pacote-dados-padrao/`](pacote-dados-padrao/README.md) | Entidades de dados canônicas (schema + dicionário + mapeamento) p/ alinhar o MVP ao hub |
 | [`CLAUDE.md`](CLAUDE.md) | Instruções para o Claude Code seguir os padrões automaticamente |
 
@@ -60,23 +64,74 @@ automaticamente. Ao começar um projeto novo, copie esse arquivo (ou rode
 `/init` e adapte) para a raiz do projeto. O passo a passo está no `index.html`,
 seção **"Iniciar um projeto"**.
 
+## 💗 Usando com o Lovable
+
+Prefere construir no [Lovable](https://lovable.dev) (uma IA que monta apps
+conversando no **navegador**)? Dá para seguir os mesmos padrões da Pronix. O Lovable
+é indicado para **protótipos e telas rápidas**; o Claude Code segue como caminho
+principal para sistemas que vão crescer e se juntar ao hub.
+
+- Guia completo: [`docs/usando-com-lovable.md`](docs/usando-com-lovable.md).
+- Arquivos prontos para colar no Lovable (Conhecimento + prompt inicial):
+  [`templates/lovable/`](templates/lovable/README.md).
+- Passo a passo simples na landing page ([`index.html`](index.html), seção
+  **"Caminho B · Lovable"**).
+
+## ✨ Usando com o Gemini Canvas
+
+Só quer **validar a aparência** de uma ideia bem rápido? O
+[Gemini Canvas](https://gemini.google/overview/canvas/) monta protótipos
+**visuais** no navegador (sem backend). É o caminho mais leve — o "Caminho C" —,
+ótimo como ponto de partida antes de subir para o Lovable ou o Claude Code.
+
+- Guia completo: [`docs/usando-com-gemini-canvas.md`](docs/usando-com-gemini-canvas.md).
+- Arquivos prontos (Conhecimento p/ um *Gem* + prompt inicial):
+  [`templates/gemini-canvas/`](templates/gemini-canvas/README.md).
+- Passo a passo na landing page ([`index.html`](index.html), seção
+  **"Caminho C · Gemini Canvas"**).
+
+> ⚠️ Por ser uma ferramenta externa e só visual, no Gemini Canvas use **apenas
+> dados fictícios** — nunca dados reais da empresa nem segredos.
+
+## 🪐 Usando com o Google Antigravity
+
+Prefere um **programa visual** (uma IDE) em vez do terminal, mas com o mesmo poder
+do Claude Code? O [Google Antigravity](https://antigravity.google) é uma IDE com
+agentes de IA (Gemini 3) que constrói **sistemas de verdade** seguindo a stack
+padrão — é o "Caminho D", irmão do Claude Code.
+
+- Guia completo (instalar → clonar → desenvolvimento contínuo):
+  [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md).
+- Padrões lidos **automaticamente** pelo Antigravity: [`AGENTS.md`](AGENTS.md)
+  (espelha o `CLAUDE.md`). Prompt inicial em
+  [`templates/antigravity/`](templates/antigravity/README.md).
+- Passo a passo na landing page ([`index.html`](index.html), seção
+  **"Caminho D · Google Antigravity"**).
+
 ## 🗂️ Estrutura deste repositório
 
 ```
 projeto-padrao/
 ├── index.html                      # Landing page / tutorial do zero
 ├── CLAUDE.md                       # Padrões para o Claude Code
+├── AGENTS.md                       # Padrões "cross-tool" (Antigravity, Cursor…) — espelha o CLAUDE.md
 ├── README.md                       # Este arquivo
 ├── docs/
 │   ├── seguranca-de-dados.md
 │   ├── arquitetura-e-estrutura.md
 │   ├── estilizacao-e-design-system.md
 │   ├── bibliotecas-e-tecnologias.md
-│   └── git-commits-e-prs.md
+│   ├── git-commits-e-prs.md
+│   ├── usando-com-lovable.md        # Guia para construir no Lovable
+│   ├── usando-com-gemini-canvas.md  # Guia para prototipar no Gemini Canvas
+│   └── usando-com-antigravity.md    # Guia para desenvolver no Google Antigravity
 ├── templates/
 │   ├── README.md
 │   ├── frontend/                   # .env.example, gitignore, tsconfig, globals.css, ...
-│   └── backend/                    # .env.example, gitignore, tsconfig, eslint, ...
+│   ├── backend/                    # .env.example, gitignore, tsconfig, eslint, ...
+│   ├── lovable/                    # Conhecimento (Knowledge) + prompt inicial p/ o Lovable
+│   ├── gemini-canvas/              # Conhecimento (Gem) + prompt inicial p/ o Gemini Canvas
+│   └── antigravity/                # Prompt inicial p/ o Antigravity (padrões via AGENTS.md)
 └── pacote-dados-padrao/            # Entidades de dados canônicas (estrutura; dados reais via rota)
     └── README.md
 ```

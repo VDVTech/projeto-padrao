@@ -1,6 +1,6 @@
 # 🔀 Git, Commits e Pull Requests
 
-> Convenções de versionamento do hub VDV. Seguir isto mantém o histórico legível
+> Convenções de versionamento do hub Pronix. Seguir isto mantém o histórico legível
 > e facilita revisão e integração futura.
 
 ---

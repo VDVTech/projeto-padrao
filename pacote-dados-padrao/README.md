@@ -1,6 +1,6 @@
 # 📦 Pacote de Dados Padrão — v1
 
-Entidades **canônicas de domínio** do hub VDV (usuário, mentorado, especialista,
+Entidades **canônicas de domínio** do hub Pronix (usuário, mentorado, especialista,
 CS, closer, produto, valor/contrato, jornada) — descritas como **estrutura** aqui,
 e servidas com **dados reais** sob demanda por uma rota autenticada do backend.
 

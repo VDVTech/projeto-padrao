@@ -1,7 +1,7 @@
 # 🏗️ Arquitetura e Estrutura de Pastas
 
 > Como organizar um projeto novo para que ele cresça bem e possa ser absorvido
-> pelo hub VDV depois. Espelha `VDVProjetoCentralizador` (front) e `vdvsistema`
+> pelo hub Pronix depois. Espelha `VDVProjetoCentralizador` (front) e `vdvsistema`
 > (back).
 
 ---

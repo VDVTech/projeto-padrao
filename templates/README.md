@@ -1,7 +1,7 @@
 # Templates de configuração
 
 Arquivos de configuração prontos para copiar ao iniciar um projeto novo. Eles
-refletem as mesmas escolhas do hub VDV (frontend `VDVProjetoCentralizador` e
+refletem as mesmas escolhas do hub Pronix (frontend `VDVProjetoCentralizador` e
 backend `vdvsistema`), para que um MVP nasça já alinhado e seja fácil de trazer
 para dentro do hub depois.
 
@@ -15,27 +15,52 @@ para dentro do hub depois.
 
 ## Frontend (Next.js 15 + React 19 + Tailwind v4 + shadcn/ui)
 
-| Arquivo            | Destino no projeto         | Para que serve                                  |
-| ------------------ | -------------------------- | ----------------------------------------------- |
-| `.env.example`     | `./.env.example`           | Modelo de variáveis de ambiente                 |
-| `gitignore`        | `./.gitignore`             | Ignora `node_modules`, `.next`, `.env`, etc.    |
-| `tsconfig.json`    | `./tsconfig.json`          | TypeScript estrito + alias `@/*` → `src/*`      |
-| `components.json`  | `./components.json`        | Config do shadcn/ui (preset New York, lucide)   |
-| `postcss.config.mjs` | `./postcss.config.mjs`   | Plugin do Tailwind v4                            |
-| `tailwind.config.ts` | `./tailwind.config.ts`   | `darkMode: "class"`                              |
-| `globals.css`      | `./src/app/globals.css`    | Design system: paleta da marca + tokens de tema |
-| `utils.ts`         | `./src/lib/utils.ts`       | Helper `cn()`                                    |
-| `.prettierrc`      | `./.prettierrc`            | Formatação                                       |
+| Arquivo              | Destino no projeto      | Para que serve                                  |
+| -------------------- | ----------------------- | ----------------------------------------------- |
+| `.env.example`       | `./.env.example`        | Modelo de variáveis de ambiente                 |
+| `gitignore`          | `./.gitignore`          | Ignora `node_modules`, `.next`, `.env`, etc.    |
+| `tsconfig.json`      | `./tsconfig.json`       | TypeScript estrito + alias `@/*` → `src/*`      |
+| `components.json`    | `./components.json`     | Config do shadcn/ui (preset New York, lucide)   |
+| `postcss.config.mjs` | `./postcss.config.mjs`  | Plugin do Tailwind v4                           |
+| `tailwind.config.ts` | `./tailwind.config.ts`  | `darkMode: "class"`                             |
+| `globals.css`        | `./src/app/globals.css` | Design system: paleta da marca + tokens de tema |
+| `utils.ts`           | `./src/lib/utils.ts`    | Helper `cn()`                                   |
+| `.prettierrc`        | `./.prettierrc`         | Formatação                                      |
 
 ## Backend (NestJS 11 + Prisma + PostgreSQL)
 
-| Arquivo            | Destino no projeto      | Para que serve                                |
-| ------------------ | ----------------------- | --------------------------------------------- |
-| `.env.example`     | `./.env.example`        | Modelo de variáveis (DB, JWT, criptografia)   |
-| `gitignore`        | `./.gitignore`          | Ignora `dist`, `node_modules`, `.env`, etc.   |
-| `tsconfig.json`    | `./tsconfig.json`       | Config TS do NestJS                            |
-| `.prettierrc`      | `./.prettierrc`         | Formatação (aspas simples, trailing comma)    |
-| `eslint.config.mjs`| `./eslint.config.mjs`   | ESLint flat config + Prettier                 |
+| Arquivo             | Destino no projeto    | Para que serve                              |
+| ------------------- | --------------------- | ------------------------------------------- |
+| `.env.example`      | `./.env.example`      | Modelo de variáveis (DB, JWT, criptografia) |
+| `gitignore`         | `./.gitignore`        | Ignora `dist`, `node_modules`, `.env`, etc. |
+| `tsconfig.json`     | `./tsconfig.json`     | Config TS do NestJS                         |
+| `.prettierrc`       | `./.prettierrc`       | Formatação (aspas simples, trailing comma)  |
+| `eslint.config.mjs` | `./eslint.config.mjs` | ESLint flat config + Prettier               |
+
+## Lovable (protótipos no navegador)
+
+Vai construir no [Lovable](https://lovable.dev) em vez do Claude Code? A pasta
+[`lovable/`](lovable/README.md) tem o **Conhecimento** (instruções fixas para
+colar no projeto) e um **prompt inicial** prontos, já com a marca, as regras de
+segurança e os nomes de dados da Pronix. O guia completo está em
+[`../docs/usando-com-lovable.md`](../docs/usando-com-lovable.md).
+
+## Gemini Canvas (protótipo visual no navegador)
+
+Só quer validar a **aparência** bem rápido, sem backend? A pasta
+[`gemini-canvas/`](gemini-canvas/README.md) tem o **Conhecimento** (para criar um
+*Gem* ou colar no início da conversa) e um **prompt inicial**, já com a marca e a
+regra de usar só dados fictícios. É o caminho mais leve. O guia completo está em
+[`../docs/usando-com-gemini-canvas.md`](../docs/usando-com-gemini-canvas.md).
+
+## Google Antigravity (IDE agêntica — caminho completo)
+
+Prefere um **programa visual** parecido com o Claude Code, que constrói sistema de
+verdade? O [Google Antigravity](https://antigravity.google) lê **sozinho** o
+[`../AGENTS.md`](../AGENTS.md) da raiz (os mesmos padrões do `CLAUDE.md`), então não
+precisa colar nada. A pasta [`antigravity/`](antigravity/README.md) traz um **prompt
+inicial** pronto. Guia completo (instalar → clonar → desenvolver) em
+[`../docs/usando-com-antigravity.md`](../docs/usando-com-antigravity.md).
 
 ## Como começar
 
