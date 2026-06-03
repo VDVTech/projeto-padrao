@@ -103,7 +103,8 @@ mais fácil ou mais cara.
 6. **Conecte ao GitHub.** No editor do Lovable, use **"Connect to GitHub"**. Isso
    versiona o código (histórico, segurança) e é o que permite trazer o projeto
    para o padrão da empresa mais tarde. Combine com a Tecnologia o repositório
-   certo dentro da organização da Pronix.
+   certo dentro da organização **[VDVTech](https://github.com/VDVTech)** (o GitHub
+   da Pronix).
 
 ---
 
@@ -267,7 +268,7 @@ dados** da Pronix, evoluí-lo custa pouco:
 - [ ] Entrada validada com Zod (Edge Functions e formulários).
 - [ ] Tabelas de domínio com nomes/tipos/enums do Pacote de Dados Padrão.
 - [ ] Sem dados reais commitados; dados reais só no Supabase do projeto.
-- [ ] Projeto conectado ao GitHub na organização da Pronix.
+- [ ] Projeto conectado ao GitHub na organização **VDVTech** (o GitHub da Pronix).
 
 ---
 

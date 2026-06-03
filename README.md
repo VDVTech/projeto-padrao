@@ -5,6 +5,10 @@ aplicação: é **documentação + templates de configuração** que refletem os
 padrões do nosso hub (`VDVProjetoCentralizador` no frontend, `vdvsistema` no
 backend).
 
+> **Repositório no GitHub:** <https://github.com/VDVTech/projeto-padrao>
+> · Para clonar: `gh repo clone VDVTech/projeto-padrao`
+> · `VDVTech` é a organização da Pronix no GitHub.
+
 > **A ideia:** clone este repositório, siga o guia e deixe o **Claude Code**
 > construir o projeto seguindo estes padrões. Se o MVP "vingar", a base já estará
 > correta e alinhada ao hub — tornando a integração simples e barata.
@@ -42,8 +46,9 @@ não é leitura obrigatória para começar.
 | [`docs/usando-com-lovable.md`](docs/usando-com-lovable.md) | Como construir no **Lovable** alinhado ao padrão Pronix (segurança no Supabase, dados, migração) |
 | [`docs/usando-com-gemini-canvas.md`](docs/usando-com-gemini-canvas.md) | Como prototipar a parte **visual** no **Gemini Canvas** (sem backend) seguindo boas práticas |
 | [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) | Como desenvolver no **Google Antigravity** (IDE agêntica): instalar, clonar e desenvolvimento contínuo |
+| [`docs/usando-com-monorepo.md`](docs/usando-com-monorepo.md) | Caminho E: **monorepo Next + NestJS + pnpm + Turborepo + Turbopack** (MVP completo rápido) |
 | [`AGENTS.md`](AGENTS.md) | Padrões para agentes "cross-tool" (Antigravity, Cursor…); espelha o `CLAUDE.md` |
-| [`templates/`](templates/README.md) | Arquivos de config prontos (frontend, backend, Lovable, Gemini Canvas e Antigravity) |
+| [`templates/`](templates/README.md) | Arquivos de config prontos (frontend, backend, Lovable, Gemini Canvas, Antigravity e Monorepo) |
 | [`pacote-dados-padrao/`](pacote-dados-padrao/README.md) | Entidades de dados canônicas (schema + dicionário + mapeamento) p/ alinhar o MVP ao hub |
 | [`CLAUDE.md`](CLAUDE.md) | Instruções para o Claude Code seguir os padrões automaticamente |
 
@@ -108,6 +113,26 @@ padrão — é o "Caminho D", irmão do Claude Code.
 - Passo a passo na landing page ([`index.html`](index.html), seção
   **"Caminho D · Google Antigravity"**).
 
+## 📦 Usando com Monorepo (Next + NestJS + pnpm + Turborepo + Turbopack)
+
+Quer **acelerar a criação de um MVP completo**? O **Caminho E** mantém a stack
+padrão da Pronix (Next.js + NestJS + Prisma) mas em **um único repositório**, com
+**pnpm workspaces + Turborepo** e **Turbopack** no `next dev`. O ganho real é
+compartilhar **Zod schemas** entre front e back via `@pronix/schemas`, sem
+duplicação — um `pnpm install` cuida de tudo, um `pnpm dev` sobe os dois apps.
+
+- Guia completo (do zero, com migração de volta para o hub):
+  [`docs/usando-com-monorepo.md`](docs/usando-com-monorepo.md).
+- Template pronto para copiar (apps + packages + `CLAUDE.md`/`AGENTS.md` próprios):
+  [`templates/monorepo/`](templates/monorepo/README.md).
+- Passo a passo na landing page ([`index.html`](index.html), seção
+  **"Caminho E · Monorepo"**).
+
+> ⚠️ **Não é para todo mundo.** Workspaces, pacotes compartilhados e `--filter`
+> são conceitos a mais. Se você não sabe o que são `apps/` e `packages/`,
+> **comece pelo Caminho A**. No Windows, ative o **Modo de Desenvolvedor** antes
+> do `pnpm install`.
+
 ## 🗂️ Estrutura deste repositório
 
 ```
@@ -124,14 +149,16 @@ projeto-padrao/
 │   ├── git-commits-e-prs.md
 │   ├── usando-com-lovable.md        # Guia para construir no Lovable
 │   ├── usando-com-gemini-canvas.md  # Guia para prototipar no Gemini Canvas
-│   └── usando-com-antigravity.md    # Guia para desenvolver no Google Antigravity
+│   ├── usando-com-antigravity.md    # Guia para desenvolver no Google Antigravity
+│   └── usando-com-monorepo.md       # Caminho E: monorepo Next + NestJS + pnpm + Turborepo
 ├── templates/
 │   ├── README.md
 │   ├── frontend/                   # .env.example, gitignore, tsconfig, globals.css, ...
 │   ├── backend/                    # .env.example, gitignore, tsconfig, eslint, ...
 │   ├── lovable/                    # Conhecimento (Knowledge) + prompt inicial p/ o Lovable
 │   ├── gemini-canvas/              # Conhecimento (Gem) + prompt inicial p/ o Gemini Canvas
-│   └── antigravity/                # Prompt inicial p/ o Antigravity (padrões via AGENTS.md)
+│   ├── antigravity/                # Prompt inicial p/ o Antigravity (padrões via AGENTS.md)
+│   └── monorepo/                   # Template pronto do Caminho E (apps/web + apps/api + packages/*)
 └── pacote-dados-padrao/            # Entidades de dados canônicas (estrutura; dados reais via rota)
     └── README.md
 ```

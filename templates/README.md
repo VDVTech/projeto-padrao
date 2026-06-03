@@ -62,6 +62,18 @@ precisa colar nada. A pasta [`antigravity/`](antigravity/README.md) traz um **pr
 inicial** pronto. Guia completo (instalar → clonar → desenvolver) em
 [`../docs/usando-com-antigravity.md`](../docs/usando-com-antigravity.md).
 
+## Monorepo (pnpm + Turborepo — MVP rápido completo)
+
+O **Caminho E** mantém a stack padrão (Next.js + NestJS + Prisma) num **único repo**
+com **pnpm workspaces + Turborepo + Turbopack** (dev), e um pacote `@pronix/schemas`
+compartilhando Zod entre front e back. A pasta [`monorepo/`](monorepo/README.md)
+traz `package.json` raiz, `pnpm-workspace.yaml`, `turbo.json`, `apps/web` + `apps/api`,
+`packages/schemas` + `packages/tsconfig`, e um `CLAUDE.md`/`AGENTS.md` próprios (com
+paths `apps/web/...` e `apps/api/...`). Guia completo em
+[`../docs/usando-com-monorepo.md`](../docs/usando-com-monorepo.md).
+
+> ⚠️ Windows: ative o **Modo de Desenvolvedor** antes de `pnpm install` (symlinks).
+
 ## Como começar
 
 A forma mais rápida de criar o esqueleto e depois aplicar estes arquivos está no

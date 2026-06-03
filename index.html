@@ -667,6 +667,8 @@
         <a href="#gemini">Protótipo visual</a>
         <div class="grp">Caminho D · Antigravity</div>
         <a href="#antigravity">Desenvolver no Antigravity</a>
+        <div class="grp">Caminho E · Monorepo</div>
+        <a href="#monorepo">MVP rápido (monorepo)</a>
         <div class="grp">Ajuda</div>
         <a href="#faq">Dúvidas comuns</a>
         <a href="#docs">Documentos &amp; padrões</a>
@@ -689,6 +691,7 @@
             <a class="btn ghost" href="#lovable">💗 Prefiro usar o Lovable</a>
             <a class="btn ghost" href="#gemini">✨ Só um protótipo visual</a>
             <a class="btn ghost" href="#antigravity">🪐 Usar o Antigravity</a>
+            <a class="btn ghost" href="#monorepo">📦 MVP rápido (monorepo)</a>
           </div>
           <div class="meta">
             <span>⏱️ <b>~20 minutos</b>, só na primeira vez</span>
@@ -738,7 +741,7 @@
         <!-- CAMINHOS -->
         <section id="caminhos">
           <h2>Escolha seu caminho</h2>
-          <p class="lead">Há <b>quatro</b> formas de construir, todas seguindo os padrões da Pronix. Duas constroem <b>sistemas de verdade</b> (Claude Code e Google Antigravity) e duas montam <b>protótipos rápidos</b> (Lovable e Gemini Canvas). Escolha pela sua situação — dá para trocar depois.</p>
+          <p class="lead">Há <b>cinco</b> formas de construir, todas seguindo os padrões da Pronix. <b>Três</b> constroem <b>sistemas de verdade</b> (Claude Code, Google Antigravity e Monorepo) e <b>duas</b> montam <b>protótipos rápidos</b> (Lovable e Gemini Canvas). Escolha pela sua situação — dá para trocar depois.</p>
           <div class="grid">
             <a class="card" href="#git">
               <span class="tag">CAMINHO A · RECOMENDADO</span>
@@ -760,11 +763,17 @@
               <h4>🪐 Google Antigravity</h4>
               <p>Um <b>programa visual</b> (IDE) com agentes de IA do Google. Constrói <b>sistema de verdade</b>, parecido com o Claude Code — você instala no computador e desenvolve ali.</p>
             </a>
+            <a class="card" href="#monorepo">
+              <span class="tag">CAMINHO E · MVP RÁPIDO COMPLETO</span>
+              <h4>📦 Monorepo (Next + NestJS + pnpm)</h4>
+              <p>Mesma stack do Caminho A, mas front e back num <b>único repositório</b> com <b>pnpm + Turborepo + Turbopack</b>. Compartilha Zod entre os dois lados — um <code>pnpm dev</code> sobe tudo. <b>Caminho mais técnico</b>; comece pelo A se for sua primeira vez.</p>
+            </a>
           </div>
           <div class="note">
-            <b>Os quatro seguem a "cara" e as regras da Pronix.</b>
+            <b>Os cinco seguem a "cara" e as regras da Pronix.</b>
             Para um protótipo, comece leve (Gemini Canvas ou Lovable). Para um
-            sistema de verdade, vá de Claude Code ou Google Antigravity. Se o
+            sistema de verdade, vá de Claude Code (mais simples), Google
+            Antigravity (IDE) ou Monorepo (mais técnico, MVP rápido). Se o
             protótipo "vingar", dá para subir o degrau sem recomeçar do zero.
           </div>
         </section>
@@ -952,7 +961,7 @@ git config --global user.email "seu.email@vdvgroup.com.br"</code></pre></div>
           <p class="lead">O GitHub é o site onde os projetos da empresa ficam guardados. Você precisa de uma conta e de "conectar" seu computador a ela.</p>
           <ol class="big">
             <li>Acesse <a href="https://github.com" target="_blank" rel="noopener">github.com</a> e crie sua conta (ou entre, se já tiver).</li>
-            <li>Peça ao time de Tecnologia para te adicionar à organização da Pronix no GitHub.</li>
+            <li>Peça ao time de Tecnologia para te adicionar à organização <a href="https://github.com/VDVTech" target="_blank" rel="noopener"><b>VDVTech</b></a> no GitHub (é o GitHub da Pronix).</li>
             <li>Conecte seu computador. O jeito mais fácil é com o "GitHub CLI". Instale-o:</li>
           </ol>
 
@@ -983,22 +992,22 @@ git config --global user.email "seu.email@vdvgroup.com.br"</code></pre></div>
             <span class="os-label">Windows</span>
             <p>Cole os comandos, um de cada vez:</p>
             <div class="code"><pre><code>cd $HOME
-gh repo clone Pronix-Group/projeto-padrao
+gh repo clone VDVTech/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
           <div class="os os-macos">
             <span class="os-label">macOS</span>
             <div class="code"><pre><code>cd ~
-gh repo clone Pronix-Group/projeto-padrao
+gh repo clone VDVTech/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
           <div class="os os-linux">
             <span class="os-label">Linux</span>
             <div class="code"><pre><code>cd ~
-gh repo clone Pronix-Group/projeto-padrao
+gh repo clone VDVTech/projeto-padrao
 cd projeto-padrao</code></pre></div>
           </div>
-          <p class="cap"><b>O que isso faz:</b> baixa o projeto para a sua pasta de usuário e entra nele. Confirme com a Tecnologia o endereço certo do projeto (a parte <code>Pronix-Group/projeto-padrao</code> pode mudar).</p>
+          <p class="cap"><b>O que isso faz:</b> baixa o projeto para a sua pasta de usuário e entra nele. O endereço completo é <a href="https://github.com/VDVTech/projeto-padrao" target="_blank" rel="noopener">github.com/VDVTech/projeto-padrao</a> — <code>VDVTech</code> é a organização da Pronix no GitHub.</p>
           <div class="note">
             <b>Onde foi parar?</b>
             O projeto ficou na sua <b>pasta de usuário</b> (no Windows, algo como
@@ -1230,7 +1239,7 @@ Pode começar.</code></pre></div>
 
           <h3>3 · Baixe (clone) o projeto-base</h3>
           <p>Na tela inicial do Antigravity, procure por <b>"Clone repository"</b> e informe o endereço do <code>projeto-padrao</code> (confirme com a Tecnologia). Ou, no terminal embutido, cole:</p>
-          <div class="code"><pre><code>gh repo clone Pronix-Group/projeto-padrao</code></pre></div>
+          <div class="code"><pre><code>gh repo clone VDVTech/projeto-padrao</code></pre></div>
           <p class="cap">Depois use <b>"Open Folder" / "Abrir Pasta"</b> e escolha a pasta <code>projeto-padrao</code>. Já tinha baixado no Caminho A? É só abrir a pasta.</p>
 
           <h3>4 · Peça pro Antigravity criar o seu projeto</h3>
@@ -1259,6 +1268,93 @@ Pode começar e me guiar passo a passo.</code></pre></div>
           </div>
         </section>
 
+        <!-- MONOREPO -->
+        <section id="monorepo">
+          <h2>📦 Caminho E · MVP rápido com Monorepo (Next + NestJS + pnpm)</h2>
+          <p class="lead">Mantém a mesma stack do Caminho A (Next.js + NestJS + Prisma), mas em <b>um único repositório</b>, com <b>pnpm workspaces + Turborepo + Turbopack</b>. Você compartilha Zod entre front e back via <code>@pronix/schemas</code> — um <code>pnpm install</code> instala tudo, um <code>pnpm dev</code> sobe os dois apps.</p>
+
+          <div class="warn">
+            <b>Este é o caminho mais técnico.</b>
+            Tem mais conceitos novos: <b>workspaces</b>, <b>pacotes compartilhados</b>,
+            <code>pnpm --filter</code>. Se for sua primeira vez, comece pelo
+            <a href="#git">Caminho A</a>. Você pode subir depois.
+          </div>
+
+          <div class="os os-windows">
+            <div class="warn">
+              <b>Windows: ative o "Modo de Desenvolvedor".</b>
+              O pnpm usa <b>symlinks</b>, e o Windows pede uma permissão extra
+              pra criar isso. Vá em <b>Configurações → Privacidade e segurança
+              → Para desenvolvedores → "Modo de desenvolvedor"</b> e ative. Sem
+              isso, o <code>pnpm install</code> falha com erro de "symbolic link".
+            </div>
+          </div>
+
+          <div class="note">
+            <b>Pré-requisitos:</b> Git e Node.js 20 instalados (passos
+            <a href="#git">1</a> e <a href="#node">2</a> do Caminho A). Já fez? Siga aqui.
+          </div>
+
+          <h3>1 · Instale o pnpm (uma vez)</h3>
+          <div class="code"><pre><code>npm install -g pnpm@9</code></pre></div>
+          <p class="cap">Confira com <code>pnpm --version</code>.</p>
+
+          <h3>2 · Baixe o projeto-padrao</h3>
+          <p>Se ainda não tem (igual ao passo 5 do Caminho A):</p>
+          <div class="code"><pre><code>gh repo clone VDVTech/projeto-padrao</code></pre></div>
+
+          <h3>3 · Copie o template do monorepo para uma pasta nova</h3>
+
+          <div class="os os-windows">
+            <span class="os-label">Windows (PowerShell)</span>
+            <div class="code"><pre><code>Copy-Item -Recurse projeto-padrao/templates/monorepo $HOME/meu-mvp
+cd $HOME/meu-mvp
+Rename-Item gitignore .gitignore</code></pre></div>
+          </div>
+          <div class="os os-macos">
+            <span class="os-label">macOS</span>
+            <div class="code"><pre><code>cp -r projeto-padrao/templates/monorepo ~/meu-mvp
+cd ~/meu-mvp
+mv gitignore .gitignore</code></pre></div>
+          </div>
+          <div class="os os-linux">
+            <span class="os-label">Linux</span>
+            <div class="code"><pre><code>cp -r projeto-padrao/templates/monorepo ~/meu-mvp
+cd ~/meu-mvp
+mv gitignore .gitignore</code></pre></div>
+          </div>
+          <p class="cap">O <code>gitignore</code> vem sem o ponto no repo de referência (para continuar versionado lá). Renomeie para <code>.gitignore</code>.</p>
+
+          <h3>4 · Instale as dependências</h3>
+          <p>Um único comando sobe <code>apps/web</code>, <code>apps/api</code> e os pacotes compartilhados:</p>
+          <div class="code"><pre><code>git init
+pnpm install</code></pre></div>
+
+          <h3>5 · Configure o banco e a 1ª migração</h3>
+          <p>Crie <code>apps/api/.env</code> com <code>DATABASE_URL=...</code> apontando para um PostgreSQL local (ou Docker). Depois:</p>
+          <div class="code"><pre><code>pnpm --filter @pronix/api prisma migrate dev --name init</code></pre></div>
+          <p class="cap"><b>Importante:</b> sempre use <code>--filter @pronix/api</code> para comandos do Prisma — o cwd errado faz o Prisma criar arquivos no lugar errado.</p>
+
+          <h3>6 · Rode tudo</h3>
+          <div class="code"><pre><code>pnpm dev</code></pre></div>
+          <p class="cap">O Turborepo sobe o <b>web</b> em <code>http://localhost:3000</code> (com Turbopack) e a <b>api</b> em <code>http://localhost:3333</code> em paralelo. Hot-reload mais rápido.</p>
+
+          <div class="highlight">
+            🤖 <b>Daqui pra frente é conversa.</b> Abra o Claude Code ou o
+            Antigravity nessa pasta e peça: <i>"leia o CLAUDE.md daqui e os
+            documentos do projeto-padrao e construa a primeira feature"</i>. O
+            agente já sabe que é monorepo (paths <code>apps/web/...</code> e
+            <code>apps/api/...</code>) e que existe <code>@pronix/schemas</code>
+            para reusar Zod.
+          </div>
+
+          <div class="tip">
+            <b>Quer o guia completo</b> (pacotes compartilhados, comandos do
+            dia a dia, migração para o hub via <code>git subtree split</code>)?
+            <a href="docs/usando-com-monorepo.md">docs/usando-com-monorepo.md</a>.
+          </div>
+        </section>
+
         <!-- FAQ -->
         <section id="faq">
           <h2>🙋 Dúvidas comuns</h2>
@@ -1278,6 +1374,10 @@ Pode começar e me guiar passo a passo.</code></pre></div>
             <details>
               <summary>Qual a diferença entre o Claude Code e o Google Antigravity?</summary>
               <p>Os dois constroem <b>sistemas de verdade</b> com o mesmo padrão. O Claude Code funciona no <b>terminal</b>; o Google Antigravity é um <b>programa visual</b> (uma IDE) com agentes de IA do Google (Gemini). Escolha pelo seu conforto. Veja a seção "<a href="#antigravity">Desenvolver no Google Antigravity</a>".</p>
+            </details>
+            <details>
+              <summary>Quando vale a pena o Caminho E (Monorepo)?</summary>
+              <p>Quando o MVP vai ter <b>front e back</b> e você quer reusar Zod schemas (validação) entre os dois sem duplicação. Um <code>pnpm install</code> instala tudo e um <code>pnpm dev</code> sobe os dois apps. <b>Não vá pelo E se</b> for sua primeira vez programando — workspaces e <code>--filter</code> são conceitos a mais. Comece pelo Caminho A; suba para o E quando estiver confortável. Detalhes em "<a href="#monorepo">MVP rápido com Monorepo</a>".</p>
             </details>
             <details>
               <summary>Apareceu um texto vermelho / um erro. Quebrei alguma coisa?</summary>
@@ -1366,6 +1466,11 @@ Pode começar e me guiar passo a passo.</code></pre></div>
               <div class="ic">🪐</div>
               <h4>Usando com o Antigravity</h4>
               <p>Instalar, clonar e desenvolver na IDE agêntica do Google (o "Caminho D").</p>
+            </a>
+            <a class="card" href="docs/usando-com-monorepo.md">
+              <div class="ic">📦</div>
+              <h4>Usando com Monorepo</h4>
+              <p>Caminho E: Next + NestJS + pnpm + Turborepo + Turbopack para MVP rápido completo.</p>
             </a>
             <a class="card" href="templates/README.md">
               <div class="ic">🧩</div>

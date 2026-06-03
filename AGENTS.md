@@ -67,7 +67,11 @@ A pessoa **provavelmente não sabe programar** e, na maioria das vezes, usa
 
 Em conflito entre rápido e seguro/correto, escolha seguro/correto e avise.
 
-> **Sobre os caminhos de construção:** este projeto também documenta caminhos
-> alternativos (Lovable, Gemini Canvas). O Antigravity é um caminho **completo**,
-> como o Claude Code — siga a stack padrão acima. Detalhes em
-> [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md).
+> **Sobre os caminhos de construção:** este projeto documenta **cinco caminhos**.
+> Três são completos (sistemas de verdade): **Claude Code**, **Google Antigravity**
+> (IDE) e **Monorepo** (Next + NestJS + pnpm + Turborepo + Turbopack — Caminho E,
+> MVP rápido — ver [`docs/usando-com-monorepo.md`](docs/usando-com-monorepo.md)).
+> Dois são para protótipos: **Lovable** e **Gemini Canvas**. Em monorepo, o
+> agente também encontra um `CLAUDE.md`/`AGENTS.md` próprios dentro de
+> [`templates/monorepo/`](templates/monorepo/README.md) com paths já ajustados
+> para `apps/web/...` e `apps/api/...`.

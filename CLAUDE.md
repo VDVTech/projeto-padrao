@@ -46,10 +46,10 @@ trabalho técnico**. Portanto:
   observabilidade **só quando precisar**. Não traga tudo do hub no dia 1.
 - **Idioma:** código, comentários, logs e UI em **pt-BR**.
 
-## Quatro caminhos de construção
+## Cinco caminhos de construção
 
-Há quatro formas de construir a partir daqui, todas alinhadas ao padrão da empresa.
-Duas são **completas** (sistemas de verdade que integram ao hub) e duas são para
+Há cinco formas de construir a partir daqui, todas alinhadas ao padrão da empresa.
+Três são **completas** (sistemas de verdade que integram ao hub) e duas são para
 **protótipos**:
 
 - **Claude Code (caminho principal · completo):** a stack padrão acima (Next.js +
@@ -60,6 +60,15 @@ Duas são **completas** (sistemas de verdade que integram ao hub) e duas são pa
   `CLAUDE.md`). Se a pessoa usar o **Antigravity**, siga
   [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) e
   [`templates/antigravity/`](templates/antigravity/README.md).
+- **Monorepo Next + NestJS (completo · MVP rápido):** mesma stack padrão (Next.js +
+  NestJS + Prisma), mas em **um único repo** com **pnpm workspaces + Turborepo +
+  Turbopack** (dev). O ganho real é compartilhar **Zod schemas** entre front e back
+  via `@pronix/schemas`, sem duplicação. Se a pessoa usar **monorepo**, siga
+  [`docs/usando-com-monorepo.md`](docs/usando-com-monorepo.md) e copie
+  [`templates/monorepo/`](templates/monorepo/README.md) — ele já traz o
+  `CLAUDE.md`/`AGENTS.md` próprios (com paths `apps/web/...` e `apps/api/...`).
+  ⚠️ Hub não é monorepo: a migração de volta exige "dividir" via
+  `git subtree split` — está documentado no guia.
 - **Lovable (protótipos com dados):** app montado no navegador (React + Vite +
   shadcn/ui + Supabase). Diverge da stack no front e no back, mas **mantém** a
   marca, a segurança e os **nomes de dados canônicos**. Se a pessoa disser que usa
@@ -95,10 +104,12 @@ Duas são **completas** (sistemas de verdade que integram ao hub) e duas são pa
   fictícios).
 - [`docs/usando-com-antigravity.md`](docs/usando-com-antigravity.md) — guia para
   desenvolver no **Google Antigravity** (IDE agêntica): instalar, clonar, dev contínuo.
+- [`docs/usando-com-monorepo.md`](docs/usando-com-monorepo.md) — guia do **Caminho E**:
+  monorepo Next + NestJS + pnpm + Turborepo + Turbopack (MVP rápido completo).
 - [`AGENTS.md`](AGENTS.md) — padrões "cross-tool" lidos automaticamente pelo
   Antigravity (e outros); mantido em sincronia com este `CLAUDE.md`.
 - [`templates/`](templates/README.md) — arquivos de config prontos para copiar
-  (frontend, backend, `lovable/`, `gemini-canvas/` e `antigravity/`).
+  (frontend, backend, `lovable/`, `gemini-canvas/`, `antigravity/` e `monorepo/`).
 - [`pacote-dados-padrao/`](pacote-dados-padrao/README.md) — entidades de dados
   canônicas (schema + dicionário + mapeamento) para alinhar o MVP ao hub. Os dados
   reais NÃO ficam aqui: são baixados sob demanda por uma rota autenticada do backend.

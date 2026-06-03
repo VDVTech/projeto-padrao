@@ -1,0 +1,46 @@
+# IMPORTANTE: ao copiar para o seu projeto, renomeie este arquivo para `.gitignore`
+# (com o ponto). Aqui ele vive SEM o ponto para continuar versionado no repo de
+# referência.
+
+# Dependências
+node_modules/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+
+# Turborepo
+.turbo/
+
+# Ambiente — NUNCA commitar segredos
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Testes / cobertura
+coverage/
+*.lcov
+
+# Misc
+*.log
+.cache/
+
+# Prisma — gerado por `prisma generate`
+prisma/migrations/*/migration.sql.bak

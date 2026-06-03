@@ -40,7 +40,7 @@ Me mostre quais tabelas e políticas você criou.
 
 ```
 Quero versionar e publicar:
-1. Conecte este projeto ao GitHub (vou indicar o repositório da organização da Pronix).
+1. Conecte este projeto ao GitHub (vou indicar o repositório dentro da organização VDVTech — o GitHub da Pronix).
 2. Antes de publicar, verifique o Security Advisor do Supabase e resolva os
    alertas (principalmente tabelas sem RLS).
 ```

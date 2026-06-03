@@ -75,7 +75,7 @@ ferramentas-base no computador (as mesmas dos passos 1 e 2 do Caminho A):
      Tecnologia). Ele baixa e abre a pasta.
    - **Pelo terminal embutido:** abra o terminal dentro do Antigravity e cole:
      ```bash
-     gh repo clone Pronix-Group/projeto-padrao
+     gh repo clone VDVTech/projeto-padrao
      ```
      Depois use **"Open Folder"** / "Abrir Pasta" e escolha a pasta `projeto-padrao`.
 
